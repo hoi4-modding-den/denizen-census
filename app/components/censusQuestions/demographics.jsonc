@@ -235,48 +235,75 @@
             "label": "Which sector do you work in?",
             "options": [
                 {
-                    "label": "Natural Sciences",
-                    "value": "nature"
+                    "label": "Customer Service or Retail",
+                    "value": "retail"
                 },
                 {
-                    "label": "Social Sciences and Humanities",
-                    "value": "social"
+                    "label": "Software or Game Development",
+                    "value": "cs"
                 },
                 {
-                    "label": "Engineering and Technology",
-                    "value": "engineering"
+                    "label": "Food Service",
+                    "value": "food_service"
                 },
                 {
-                    "label": "Business and Finance",
-                    "value": "business"
+                    "label": "Industrial, Manufacturing, or Construction",
+                    "value": "industrial"
                 },
                 {
-                    "label": "Education",
-                    "value": "education"
+                    "label": "Government or Public Service",
+                    "value": "government"
                 },
                 {
-                    "label": "Healthcare",
+                    "label": "Entertainment, Arts, or Media",
+                    "value": "entertainment"
+                },
+                {
+                    "label": "Healthcare or Social Assistance",
                     "value": "healthcare"
                 },
                 {
-                    "label": "Arts and Entertainment",
-                    "value": "arts"
+                    "label": "Finance, Insurance, or Real Estate",
+                    "value": "finance"
                 },
                 {
-                    "label": "Law and Public Policy",
-                    "value": "law"
+                    "label": "Transportation or Logistics",
+                    "value": "transportation"
+                },
+                {
+                    "label": "Blue Collar or Skilled Trades",
+                    "value": "blue_collar"
                 },
                 {
                     "label": "Full-Time Student",
                     "value": "student"
                 },
                 {
-                    "label": "Not currently employed",
+                    "label": "Unemployed",
                     "value": "unemployed"
                 },
                 {
                     "label": "Other",
                     "value": "other"
+                },
+                {
+                    "label": "Prefer not to say",
+                    "value": "opt_out"
+                }
+            ]
+        },
+        {
+            "id": "mentalHealth",
+            "type": "radio",
+            "label": "Do you have any diagnosed mental health conditions?",
+            "options": [
+                {
+                    "label": "Yes",
+                    "value": "yes"
+                },
+                {
+                    "label": "No",
+                    "value": "no"
                 },
                 {
                     "label": "Prefer not to say",
