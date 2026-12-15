@@ -38,9 +38,6 @@ export default async function CensusSectionPage({
         [identity, year],
     );
     const draft = result.rows[0];
-    if (draft?.status === "submitted") {
-        redirect("/census/thank-you");
-    }
 
     return (
         <Container component="main" maxWidth="md" sx={{ py: 5 }}>

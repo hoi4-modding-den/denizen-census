@@ -133,3 +133,69 @@ export async function saveSection(sectionId: string, formData: FormData) {
     const targetIndex = direction === "next" ? index + 1 : index - 1;
     redirect(`/census/${sectionIds[targetIndex] ?? sectionId}`);
 }
+
+export async function modifySubmission(year: number) {
+  const session = await auth();
+  const identity = getCensusIdentity(session);
+
+  if (!identity) {
+    redirect("/");
+  }
+
+  const result = await pool.query(
+    `UPDATE census_submissions
+     SET status = 'draft',
+         submitted_at = NULL,
+         updated_at = now()
+     WHERE census_identity = $1
+       AND census_year = $2
+       AND status = 'submitted'
+       AND EXISTS (
+         SELECT 1
+         FROM census_forms
+         WHERE census_year = $2
+           AND closes_at > now()
+       )
+     RETURNING census_year`,
+    [identity, year],
+  );
+
+  if (result.rowCount === 0) {
+    throw new Error(
+      "This submission cannot be modified.",
+    );
+  }
+
+  redirect("/census/introduction");
+}
+
+export async function deleteSubmission(year: number) {
+  const session = await auth();
+  const identity = getCensusIdentity(session);
+
+  if (!identity) {
+    redirect("/");
+  }
+
+  const result = await pool.query(
+    `DELETE FROM census_submissions
+     WHERE census_identity = $1
+       AND census_year = $2
+       AND status = 'submitted'
+       AND EXISTS (
+         SELECT 1
+         FROM census_forms
+         WHERE census_year = $2
+           AND closes_at > now()
+       )`,
+    [identity, year],
+  );
+
+  if (result.rowCount === 0) {
+    throw new Error(
+      "This submission cannot be deleted.",
+    );
+  }
+
+  redirect("/census/history");
+}

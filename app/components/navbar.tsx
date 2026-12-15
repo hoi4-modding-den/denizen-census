@@ -97,8 +97,14 @@ export default function AppNavbar() {
               <Image
                 src="/Den Logo.png"
                 alt="The Den logo"
-                width={45}
-                height={42}
+                width={44}
+                height={44}
+                style={{
+                  width: "44px",
+                  height: "44px",
+                  objectFit: "contain",
+                }}
+                priority
               />
             </Box>
             <Stack spacing={0} sx={{ minWidth: 0 }}>

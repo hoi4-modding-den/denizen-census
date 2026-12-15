@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
+  Box,
+  Button,
   Container,
   Paper,
   Stack,
@@ -13,6 +15,10 @@ import {
   auth,
   getCensusIdentity,
 } from "../../../auth";
+import {
+  deleteSubmission,
+  modifySubmission,
+} from "../actions";
 
 export default function HistoryPage() {
   return (
@@ -41,10 +47,12 @@ async function HistoryContent() {
   }
 
   const { rows } = await pool.query(
-    `SELECT s.census_year,
-            s.answers,
-            s.submitted_at,
-            f.closes_at
+    `SELECT
+       s.census_year,
+       s.answers,
+       s.submitted_at,
+       f.closes_at,
+       f.closes_at > now() AS editable
      FROM census_submissions s
      JOIN census_forms f USING (census_year)
      WHERE s.census_identity = $1
@@ -54,8 +62,8 @@ async function HistoryContent() {
   );
 
   return (
-    <Stack spacing={2}>
-      <Typography variant="h3">
+    <Stack spacing={3}>
+      <Typography component="h1" variant="h3">
         My submissions
       </Typography>
 
@@ -68,35 +76,76 @@ async function HistoryContent() {
       {rows.map((row: {
         census_year: number;
         submitted_at: string | Date;
+        editable: boolean;
       }) => (
-        <Link
+        <Paper
           key={row.census_year}
-          href={`/census/results/${row.census_year}`}
-          style={{
-            color: "inherit",
-            textDecoration: "none",
-          }}
+          variant="outlined"
+          sx={{ p: 3 }}
         >
-          <Paper
-            variant="outlined"
-            sx={{
-              p: 3,
-              color: "inherit",
-              textDecoration: "none",
-            }}
-          >
-            <Typography variant="h5">
-              {row.census_year} Census
-            </Typography>
+          <Stack spacing={2}>
+            <Box>
+              <Typography variant="h5">
+                {row.census_year} Census
+              </Typography>
 
-            <Typography color="text.secondary">
-              Submitted{" "}
-              {new Date(
-                row.submitted_at,
-              ).toLocaleDateString()}
-            </Typography>
-          </Paper>
-        </Link>
+              <Typography color="text.secondary">
+                Submitted{" "}
+                {new Date(
+                  row.submitted_at,
+                ).toLocaleDateString()}
+              </Typography>
+            </Box>
+
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              spacing={1}
+            >
+              <Button
+                component={Link}
+                href={`/census/results/${row.census_year}`}
+                variant="outlined"
+              >
+                View results
+              </Button>
+
+              {row.editable && (
+                <>
+                  <form
+                    action={modifySubmission.bind(
+                      null,
+                      row.census_year,
+                    )}
+                  >
+                    <Button
+                      type="submit"
+                      variant="contained"
+                      fullWidth
+                    >
+                      Modify submission
+                    </Button>
+                  </form>
+
+                  <form
+                    action={deleteSubmission.bind(
+                      null,
+                      row.census_year,
+                    )}
+                  >
+                    <Button
+                      type="submit"
+                      variant="outlined"
+                      color="error"
+                      fullWidth
+                    >
+                      Delete submission
+                    </Button>
+                  </form>
+                </>
+              )}
+            </Stack>
+          </Stack>
+        </Paper>
       ))}
     </Stack>
   );
