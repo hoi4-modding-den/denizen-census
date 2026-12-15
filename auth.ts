@@ -4,48 +4,42 @@ import Google from "next-auth/providers/google";
 import { createHmac } from "node:crypto";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  providers: [
-    Discord({ issuer: "https://discord.com" }),
-    Google,
-  ],
-  callbacks: {
-    jwt({ token, account }) {
-      const censusToken = token as typeof token & {
-        censusIdentity?: string;
-      };
+    trustHost: true,
+    providers: [
+        Discord({ issuer: "https://discord.com" }),
+        Google,
+    ],
+    callbacks: {
+        jwt({ token, account }) {
+            const censusToken = token as typeof token & {
+                censusIdentity?: string;
+            };
 
-      if (account) {
-        const secret = process.env.CENSUS_ID_SECRET;
-        if (!secret) {
-          throw new Error("CENSUS_ID_SECRET is required");
-        }
+            if (account) {
+                const secret = process.env.CENSUS_ID_SECRET;
+                if (!secret) {
+                    throw new Error("CENSUS_ID_SECRET is required");
+                }
 
-        censusToken.censusIdentity = createHmac("sha256", secret)
-          .update(`${account.provider}:${account.providerAccountId}`)
-          .digest("hex");
-      }
+                censusToken.censusIdentity = createHmac("sha256", secret)
+                .update(`${account.provider}:${account.providerAccountId}`)
+                .digest("hex");
+            }
 
-      return censusToken;
-    },
-    session({ session, token }) {
-      const censusToken = token as typeof token & {
-        censusIdentity?: string;
-      };
+            return censusToken;
+        },
+        session({ session, token }) {
+            const censusToken = token as typeof token & {
+                censusIdentity?: string;
+            };
 
-      if (
-        session.user &&
-        typeof censusToken.censusIdentity === "string"
-      ) {
-        const censusUser = session.user as typeof session.user & {
-          censusIdentity?: string;
-        };
+            if (session.user && typeof censusToken.censusIdentity === "string") {
+                const censusUser = session.user as typeof session.user & {censusIdentity?: string;};
+                censusUser.censusIdentity = censusToken.censusIdentity;
+            }
 
-        censusUser.censusIdentity =
-          censusToken.censusIdentity;
-      }
-
-      return session;
-    },
+            return session;
+        },
   },
 });
 
