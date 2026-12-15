@@ -1,0 +1,17 @@
+{
+    "sectionId": "submission",
+    "sectionTitle": "Submission",
+    "questions": [
+        {
+            "id": "anythingElse",
+            "type": "inputField",
+            "label": "Is there anything else you would like to say or add?"
+        },
+        {
+            "id": "captcha",
+            "type": "captcha",
+            "label": "Please enter the code to verify you are human.",
+            "placeholder": "Enter the current code"
+        }
+    ]
+}

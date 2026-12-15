@@ -1,0 +1,142 @@
+{
+    "sectionId": "serverFeedback",
+    "sectionTitle": "Server Feedback",
+    "questions": [
+        {
+            "id": "discord",
+            "type": "linearScale",
+            "label": "What is your opinion of the HOI4 Modding Den discord?",
+            "min": 1,
+            "max": 10
+        },
+        {
+            "id": "subreddit",
+            "type": "linearScale",
+            "label": "What is your opinion of the r/hoi4modding subreddit?",
+            "min": 1,
+            "max": 10
+        },
+        {
+            "id": "favouritePart",
+            "type": "inputField",
+            "label": "What is your favourite part about the subreddit and/or discord?"
+        },
+        {
+            "id": "leastFavouritePart",
+            "type": "inputField",
+            "label": "What is your least favourite part about the subreddit and/or discord?"
+        },
+        {
+            "id": "rule",
+            "type": "inputField",
+            "label": "If you could add, change, or remove any rule from either the subreddit or discord, what would it be?"
+        },
+        {
+            "id": "modFeedback",
+            "type": "inputField",
+            "label": "Is there anything you would like to see us, as moderators, do more or less of?"
+        },
+        {
+            "id": "aiOpinion",
+            "type": "radio",
+            "label": "Have you used AI to assist you in modding? This can be for art, writing, code, research, etc.",
+            "options": [
+                {
+                    "label": "Yes, and it has worked",
+                    "value": "yes_worked"
+                },
+                {
+                    "label": "Yes, but it has not worked",
+                    "value": "yes_not_worked"
+                },
+                {
+                    "label": "No, I have not, but I might in the future",
+                    "value": "no_maybe"
+                },
+                {
+                    "label": "No, I have not, and do not plan to",
+                    "value": "no_wont"
+                }
+            ]
+        },
+        {
+            "id": "aiUse",
+            "label": "If you have used AI, what have you used it for? (Select all that apply)",
+            "type": "multipleChoice",
+            "mode": "multiple",
+            "options": [
+                {
+                    "label": "Portraits",
+                    "value": "portraits"
+                },
+                {
+                    "label": "Icons",
+                    "value": "icons"
+                },
+                {
+                    "label": "Writing",
+                    "value": "writing"
+                },
+                {
+                    "label": "Code",
+                    "value": "code"
+                },
+                {
+                    "label": "Advanced coding, such as scripted GUI",
+                    "value": "advanced"
+                },
+                {
+                    "label": "Research",
+                    "value": "research"
+                }
+            ]
+        },
+        {
+            "id": "favouriteMod",
+            "type": "radio",
+            "label": "Who is your favourite moderator?",
+            "options": [
+                {
+                    "label": "Muller",
+                    "value": "muller"
+                },
+                {
+                    "label": "Greenbueller",
+                    "value": "green"
+                },
+                {
+                    "label": "Tombricks",
+                    "value": "tom"
+                },
+                {
+                    "label": "Burger (BurgerKingHotline)",
+                    "value": "burger"
+                },
+                {
+                    "label": "Glugenash",
+                    "value": "glug"
+                },
+                {
+                    "label": "Mike123",
+                    "value": "mike"
+                },
+                {
+                    "label": "Blue",
+                    "value": "blue"
+                },
+                {
+                    "label": "Kasastul",
+                    "value": "kas"
+                },
+                {
+                    "label": "Meepazor",
+                    "value": "meep"
+                },
+                {
+                    "label": "None, or No Opinion",
+                    "value": "none"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,174 @@
+.homePage {
+  min-height: 70vh;
+  padding: 64px 24px;
+}
+
+.homeContent {
+  width: min(720px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.homeDescription {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.homeDescription h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(32px, 6vw, 48px);
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+.homeDescription p {
+  margin: 0;
+  color: #b7c0b5;
+  line-height: 1.7;
+}
+
+.providerActions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(420px, 100%);
+}
+
+.providerActions form {
+  width: 100%;
+  margin: 0;
+}
+
+.providerButton {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  font: 500 14px/20px "Roboto", sans-serif;
+  letter-spacing: 0;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.providerButton:focus-visible,
+.privacyLink:focus-visible,
+.discordCommunityLink:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.discordButton {
+  background: #5865f2;
+  color: #ffffff;
+}
+
+.discordButton:hover {
+  background: #4752c4;
+}
+
+.googleButton {
+  background: #131314;
+  color: #e3e3e3;
+  border-color: #8e918f;
+}
+
+.googleButton:hover {
+  background: #202124;
+  border-color: #b5b9b6;
+}
+
+html[data-theme="light"] .homeDescription p {
+  color: #59665d;
+}
+
+html[data-theme="light"] .googleButton {
+  background: #ffffff;
+  color: #1f1f1f;
+  border-color: #747775;
+}
+
+html[data-theme="light"] .googleButton:hover {
+  background: #f8f9fa;
+  border-color: #505654;
+}
+
+.providerLogo,
+.discordLogo {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.providerLogo {
+  width: 40px;
+  height: 40px;
+}
+
+.discordLogo {
+  width: 118px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.googleLogoDark,
+.discordLogoDark {
+  display: none;
+}
+
+html[data-theme="dark"] .googleLogoDark,
+html[data-theme="dark"] .discordLogoLight {
+  display: block;
+}
+
+html[data-theme="dark"] .googleLogoLight,
+html[data-theme="dark"] .discordLogoDark {
+  display: none;
+}
+
+html[data-theme="light"] .googleLogoLight,
+html[data-theme="light"] .discordLogoDark {
+  display: block;
+}
+
+html[data-theme="light"] .googleLogoDark,
+html[data-theme="light"] .discordLogoLight {
+  display: none;
+}
+
+.privacyLink,
+.discordCommunityLink {
+  color: inherit;
+}
+
+.privacyLink {
+  align-self: center;
+  margin-top: 4px;
+}
+
+.discordCommunityLink {
+  align-self: flex-start;
+  color: #b7c0b5;
+}
+
+html[data-theme="light"] .discordCommunityLink {
+  color: #59665d;
+}
+
+@media (max-width: 600px) {
+  .homePage {
+    padding: 40px 16px;
+  }
+
+  .discordLogo {
+    width: 100px;
+  }
+}

@@ -1,0 +1,288 @@
+{
+    "sectionId": "demographics",
+    "sectionTitle": "Demographics",
+    "questions": [
+        {
+            "id": "gender",
+            "type": "radio",
+            "label": "What gender do you identify as?",
+            "options": [
+                {
+                    "label": "Male",
+                    "value": "male"
+                },
+                {
+                    "label": "Female",
+                    "value": "female"
+                },
+                {
+                    "label": "Non-binary",
+                    "value": "enby"
+                },
+                {
+                    "label": "Other",
+                    "value": "other"
+                },
+                {
+                    "label": "Prefer not to say",
+                    "value": "opt_out"
+                }
+            ]
+        },
+        {
+            "id": "sexuality",
+            "type": "radio",
+            "label": "What sexuality do you identify as?",
+            "options": [
+                {
+                    "label": "Heterosexual (Straight)",
+                    "value": "hetero"
+                },
+                {
+                    "label": "Homosexual",
+                    "value": "gay"
+                },
+                {
+                    "label": "Bisexual",
+                    "value": "bi"
+                },
+                {
+                    "label": "Asexual",
+                    "value": "asexual"
+                },
+                {
+                    "label": "Pansexual",
+                    "value": "pan"
+                },
+                {
+                    "label": "Demisexual",
+                    "value": "demi"
+                },
+                {
+                    "label": "Queer",
+                    "value": "queer"
+                },
+                {
+                    "label": "Questioning",
+                    "value": "questioning"
+                },
+                {
+                    "label": "Prefer not to say",
+                    "value": "opt_out"
+                }
+            ]
+        },
+        {
+            "id": "generation",
+            "type": "radio",
+            "label": "What generation do you belong to?",
+            "options": [
+                {
+                    "label": "Generation Alpha (born 2010s and later)",
+                    "value": "gen_alpha"
+                },
+                {
+                    "label": "Generation Z (born 1997-2012)",
+                    "value": "gen_z"
+                },
+                {
+                    "label": "Millennials (born 1981-1996)",
+                    "value": "millennials"
+                },
+                {
+                    "label": "Generation X (born 1965-1980)",
+                    "value": "gen_x"
+                },
+                {
+                    "label": "Baby Boomers (born 1946-1964)",
+                    "value": "boomers"
+                },
+                {
+                    "label": "Prefer not to say",
+                    "value": "opt_out"
+                }
+            ]
+        },
+        {
+            "id": "country",
+            "type": "dropdown",
+            "label": "What country are you from?",
+            "options": "${countries.json}"
+        },
+        {
+            "id": "languages",
+            "type": "linearScale",
+            "label": "How many languages do you speak fluently?",
+            "min": 1,
+            "max": 10
+        },
+        {
+            "id": "politicalAlignment",
+            "type": "radio",
+            "label": "What would you say is your political alignment?",
+            "options": [
+                {
+                    "label": "Far Left",
+                    "value": "far_left"
+                },
+                {
+                    "label": "Left",
+                    "value": "left"
+                },
+                {
+                    "label": "Moderate Left",
+                    "value": "mod_left"
+                },
+                {
+                    "label": "Centrist",
+                    "value": "center"
+                },
+                {
+                    "label": "Moderate Right",
+                    "value": "mod_right"
+                },
+                {
+                    "label": "Right",
+                    "value": "right"
+                },
+                {
+                    "label": "Far Right",
+                    "value": "far_right"
+                },
+                {
+                    "label": "Prefer not to say",
+                    "value": "opt_out"
+                }
+            ]
+        },
+        {
+            "id": "religion",
+            "type": "radio",
+            "label": "What, if any, religion do you identify with?",
+            "options": [
+                {
+                    "label": "Christianity",
+                    "value": "christian"
+                },
+                {
+                    "label": "Islam",
+                    "value": "islam"
+                },
+                {
+                    "label": "Judaism",
+                    "value": "judaism"
+                },
+                {
+                    "label": "Hinduism",
+                    "value": "hinduism"
+                },
+                {
+                    "label": "Buddhism",
+                    "value": "buddhism"
+                },
+                {
+                    "label": "Paganism, or other Traditional Religion",
+                    "value": "paganism"
+                },
+                {
+                    "label": "Agnostic or Atheist",
+                    "value": "agnostic"
+                },
+                {
+                    "label": "Other",
+                    "value": "other"
+                },
+                {
+                    "label": "Prefer not to say",
+                    "value": "opt_out"
+                }
+            ]
+        },
+        {
+            "id": "education",
+            "type": "radio",
+            "label": "What is your highest level of education?",
+            "options": [
+                {
+                    "label": "Middle School (Primary School) or less",
+                    "value": "middle_school"
+                },
+                {
+                    "label": "High School Graduate, or regional equivalent",
+                    "value": "high_school_grad"
+                },
+                {
+                    "label": "Associate's Degree",
+                    "value": "associates_degree"
+                },
+                {
+                    "label": "Bachelor's Degree/Undergraduate",
+                    "value": "bachelors_degree"
+                },
+                {
+                    "label": "Master's Degree",
+                    "value": "masters_degree"
+                },
+                {
+                    "label": "Doctorate or Professional Degree",
+                    "value": "doctorate_degree"
+                }
+            ]
+        },
+        {
+            "id": "employment",
+            "type": "radio",
+            "label": "Which sector do you work in?",
+            "options": [
+                {
+                    "label": "Natural Sciences",
+                    "value": "nature"
+                },
+                {
+                    "label": "Social Sciences and Humanities",
+                    "value": "social"
+                },
+                {
+                    "label": "Engineering and Technology",
+                    "value": "engineering"
+                },
+                {
+                    "label": "Business and Finance",
+                    "value": "business"
+                },
+                {
+                    "label": "Education",
+                    "value": "education"
+                },
+                {
+                    "label": "Healthcare",
+                    "value": "healthcare"
+                },
+                {
+                    "label": "Arts and Entertainment",
+                    "value": "arts"
+                },
+                {
+                    "label": "Law and Public Policy",
+                    "value": "law"
+                },
+                {
+                    "label": "Full-Time Student",
+                    "value": "student"
+                },
+                {
+                    "label": "Not currently employed",
+                    "value": "unemployed"
+                },
+                {
+                    "label": "Other",
+                    "value": "other"
+                },
+                {
+                    "label": "Prefer not to say",
+                    "value": "opt_out"
+                }
+            ]
+        }
+    ]
+}

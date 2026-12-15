@@ -1,0 +1,26 @@
+{
+    "sectionId": "introduction",
+    "sectionTitle": "Introduction",
+    "sectionDescription": "Hello, the Den census is a survey run by the moderators of the HOI4 Modding Den and r/hoi4modding. This is completely optional, and consent may be revoked at any point. \n\nWe value genuine feedback and responses to help improve our community. Responses will be monitored, and any obviously fake submissions ignored. \n\nAll of your responses are anonymous, and will not be used for any malicious purposes. We do not have access to your personal data (such as your email), but we asked you to log in to prevent malicious responses. \n\nIf at any point you have a question or concern, please submit a Modmail message on either the Reddit or Discord, or reach out to one of us directly.",
+    "questions": [
+        {
+            "id": "origin",
+            "type": "radio",
+            "label": "Where did you obtain this Census?",
+            "options": [
+                {
+                    "label": "Reddit",
+                    "value": "reddit"
+                },
+                {
+                    "label": "Discord",
+                    "value": "discord"
+                },
+                {
+                    "label": "Other",
+                    "value": "other"
+                }
+            ]
+        }
+    ]
+}

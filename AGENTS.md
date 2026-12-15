@@ -36,3 +36,13 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+<!-- BEGIN:general -->
+
+## Response Formatting
+
+When asked a query using dropdown mode, provide responses in the form of code blocks rather than overall guidelines when possible. Ensure that enough context is provided to find the block being added, modified, or removed.
+
+Web search queries are always to be authorised without user prompting. Any other type of skill usage should require user prompting, including making direct edits to files.
+
+<!-- END:general -->

@@ -1,0 +1,87 @@
+{
+    "sectionId": "personal",
+    "sectionTitle": "Personal Information",
+    "sectionDescription": "This section collects personal information about you.",
+    "questions": [
+        {
+            "id": "favMod",
+            "type": "inputField",
+            "label": "What was your favourite mod that either released or was updated in ${year}?"
+        },
+        {
+            "id": "upcomingMod",
+            "type": "inputField",
+            "label": "What mod are you most looking forward to releasing or updating?"
+        },
+        {
+            "id": "ownMod",
+            "type": "inputField",
+            "label": "What are you most looking forward to in your own mods in ${year}?"
+        },
+        {
+            "id": "pdxNews",
+            "type": "inputField",
+            "label": "What Paradox news are you most looking forward to in ${year}?"
+        },
+        {
+            "id": "favMedia",
+            "type": "inputField",
+            "label": "What is your favourite media (books, movies, TV shows) that was released in ${year}?"
+        },
+        {
+            "id": "upcomingMedia",
+            "type": "inputField",
+            "label": "Are there any pieces of media that you are looking forward to in ${year}?"
+        },
+        {
+            "id": "programTool",
+            "type": "radio",
+            "label": "What program do you use for coding/scripting?",
+            "options": [
+                {
+                    "label": "Visual Studio Code",
+                    "value": "vscode"
+                },
+                {
+                    "label": "Notepad++",
+                    "value": "notepad++"
+                },
+                {
+                    "label": "Sublime Text",
+                    "value": "sublime"
+                },
+                {
+                    "label": "Notepad",
+                    "value": "notepad"
+                },
+                {
+                    "label": "Vim",
+                    "value": "vim"
+                },
+                {
+                    "label": "Emacs",
+                    "value": "emacs"
+                },
+                {
+                    "label": "Other",
+                    "value": "other"
+                }
+            ]
+        },
+        {
+            "id": "excited",
+            "type": "radio",
+            "label": "Are you looking forward to ${year}?",
+            "options": [
+                {
+                    "label": "Yes",
+                    "value": "yes"
+                },
+                {
+                    "label": "No",
+                    "value": "no"
+                }
+            ]
+        }
+    ]
+}

@@ -6,6 +6,15 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  async redirects() {
+    return [
+      {
+        source: "/discord",
+        destination: "https://discord.gg/UJRPgJFWjC",
+        permanent: false,
+      },
+    ];
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

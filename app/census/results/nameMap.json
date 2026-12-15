@@ -1,0 +1,2236 @@
+{
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "AF",
+                "alpha3": "AFG",
+                "names": ["Afghanistan"],
+                "abbreviation": "Afg."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "AX",
+                "alpha3": "ALA",
+                "names": ["Åland Islands", "Aland Islands"],
+                "abbreviation": "Aland"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "AL",
+                "alpha3": "ALB",
+                "names": ["Albania"],
+                "abbreviation": "Alb."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "DZ",
+                "alpha3": "DZA",
+                "names": ["Algeria"],
+                "abbreviation": "Alg."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "AS",
+                "alpha3": "ASM",
+                "names": ["American Samoa"],
+                "abbreviation": "Am. Samoa"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "AD",
+                "alpha3": "AND",
+                "names": ["Andorra"],
+                "abbreviation": "And."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "AO",
+                "alpha3": "AGO",
+                "names": ["Angola"],
+                "abbreviation": "Ang."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "AI",
+                "alpha3": "AIA",
+                "names": ["Anguilla"],
+                "abbreviation": "Ang."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "AG",
+                "alpha3": "ATG",
+                "names": ["Antigua and Barbuda"],
+                "abbreviation": "Ant.B."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "AR",
+                "alpha3": "ARG",
+                "names": ["Argentina"],
+                "abbreviation": "Arg."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "AM",
+                "alpha3": "ARM",
+                "names": ["Armenia"],
+                "abbreviation": "Arm."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "AW",
+                "alpha3": "ABW",
+                "names": ["Aruba"],
+                "abbreviation": "Aruba"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "AU",
+                "alpha3": "AUS",
+                "names": ["Australia"],
+                "abbreviation": "Auz."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "AT",
+                "alpha3": "AUT",
+                "names": ["Austria"],
+                "abbreviation": "Aust."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "AZ",
+                "alpha3": "AZE",
+                "names": ["Azerbaijan"],
+                "abbreviation": "Aze."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BS",
+                "alpha3": "BHS",
+                "names": ["Bahamas"],
+                "abbreviation": "Bhs."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BH",
+                "alpha3": "BHR",
+                "names": ["Bahrain"],
+                "abbreviation": "Bahr."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BD",
+                "alpha3": "BGD",
+                "names": ["Bangladesh"],
+                "abbreviation": "Bang."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BB",
+                "alpha3": "BRB",
+                "names": ["Barbados"],
+                "abbreviation": "Barb."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BY",
+                "alpha3": "BLR",
+                "names": ["Belarus"],
+                "abbreviation": "Bela."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BE",
+                "alpha3": "BEL",
+                "names": ["Belgium"],
+                "abbreviation": "Belg."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BZ",
+                "alpha3": "BLZ",
+                "names": ["Belize"],
+                "abbreviation": "Belize"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BJ",
+                "alpha3": "BEN",
+                "names": ["Benin"],
+                "abbreviation": "Benin"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BM",
+                "alpha3": "BMU",
+                "names": ["Bermuda"],
+                "abbreviation": "Berm."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BT",
+                "alpha3": "BTN",
+                "names": ["Bhutan"],
+                "abbreviation": "Bhutan"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BO",
+                "alpha3": "BOL",
+                "names": ["Bolivia", "Bolivia (Plurinational State of)"],
+                "abbreviation": "Bolivia"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BQ",
+                "alpha3": "BES",
+                "names": ["Bonaire, Sint Eustatius and Saba", "Caribbean Netherlands"],
+                "abbreviation": "Bonaire"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BA",
+                "alpha3": "BIH",
+                "names": ["Bosnia and Herzegovina"],
+                "abbreviation": "B.H."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BW",
+                "alpha3": "BWA",
+                "names": ["Botswana"],
+                "abbreviation": "Bwa."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BV",
+                "alpha3": "BVT",
+                "names": ["Bouvet Island"],
+                "abbreviation": "Bouvet"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BR",
+                "alpha3": "BRA",
+                "names": ["Brazil"],
+                "abbreviation": "Brazil"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "IO",
+                "alpha3": "IOT",
+                "names": ["British Indian Ocean Territory"],
+                "abbreviation": "I.O.T."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BN",
+                "alpha3": "BRN",
+                "names": ["Brunei Darussalam", "Brunei"],
+                "abbreviation": "Brunei"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BG",
+                "alpha3": "BGR",
+                "names": ["Bulgaria"],
+                "abbreviation": "Bulg."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BF",
+                "alpha3": "BFA",
+                "names": ["Burkina Faso"],
+                "abbreviation": "B.F."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BI",
+                "alpha3": "BDI",
+                "names": ["Burundi"],
+                "abbreviation": "Bur."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CV",
+                "alpha3": "CPV",
+                "names": ["Cabo Verde", "Cape Verde"],
+                "abbreviation": "C.Vd."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "KH",
+                "alpha3": "KHM",
+                "names": ["Cambodia"],
+                "abbreviation": "Camb."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CM",
+                "alpha3": "CMR",
+                "names": ["Cameroon"],
+                "abbreviation": "Cam."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CA",
+                "alpha3": "CAN",
+                "names": ["Canada"],
+                "abbreviation": "Can."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "KY",
+                "alpha3": "CYM",
+                "names": ["Cayman Islands"],
+                "abbreviation": "Cym. Is."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CF",
+                "alpha3": "CAF",
+                "names": ["Central African Republic"],
+                "abbreviation": "C.A.R."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "TD",
+                "alpha3": "TCD",
+                "names": ["Chad"],
+                "abbreviation": "Chad"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CL",
+                "alpha3": "CHL",
+                "names": ["Chile"],
+                "abbreviation": "Chile"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CN",
+                "alpha3": "CHN",
+                "names": ["China", "PRC", "People's Republic of China"],
+                "abbreviation": "China"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CX",
+                "alpha3": "CXR",
+                "names": ["Christmas Island"],
+                "abbreviation": "Christmas I."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CC",
+                "alpha3": "CCK",
+                "names": ["Cocos (Keeling) Islands"]
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CO",
+                "alpha3": "COL",
+                "names": ["Colombia"],
+                "abbreviation": "Col."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "KM",
+                "alpha3": "COM",
+                "names": ["Comoros"],
+                "abbreviation": "Com."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CD",
+                "alpha3": "COD",
+                "names": ["Congo, The Democratic Republic of", "Democratic Republic of the Congo"],
+                "abbreviation": "D.R.C."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CG",
+                "alpha3": "COG",
+                "names": ["Congo", "Republic of the Congo"],
+                "abbreviation": "Rep. Congo"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CK",
+                "alpha3": "COK",
+                "names": ["Cook Islands"],
+                "abbreviation": "Cook Is."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CR",
+                "alpha3": "CRI",
+                "names": ["Costa Rica"],
+                "abbreviation": "C.R."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CI",
+                "alpha3": "CIV",
+                "names": ["Côte d'Ivoire", "Ivory Coast"],
+                "abbreviation": "I.C."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "HR",
+                "alpha3": "HRV",
+                "names": ["Croatia"],
+                "abbreviation": "Cro."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CU",
+                "alpha3": "CUB",
+                "names": ["Cuba"],
+                "abbreviation": "Cuba"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CW",
+                "alpha3": "CUW",
+                "names": ["Curaçao"],
+                "abbreviation": "Cur."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CY",
+                "alpha3": "CYP",
+                "names": ["Cyprus"],
+                "abbreviation": "Cyp."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CZ",
+                "alpha3": "CZE",
+                "names": ["Czechia", "Czech Republic"],
+                "abbreviation": "Cz. Rep."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "DK",
+                "alpha3": "DNK",
+                "names": ["Denmark"],
+                "abbreviation": "Den."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "DJ",
+                "alpha3": "DJI",
+                "names": ["Djibouti"],
+                "abbreviation": "Dji."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "DM",
+                "alpha3": "DMA",
+                "names": ["Dominica"],
+                "abbreviation": "D'inca"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "DO",
+                "alpha3": "DOM",
+                "names": ["Dominican Republic"],
+                "abbreviation": "Dom. Rep."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "EC",
+                "alpha3": "ECU",
+                "names": ["Ecuador"],
+                "abbreviation": "Ecu."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "EG",
+                "alpha3": "EGY",
+                "names": ["Egypt"],
+                "abbreviation": "Egypt"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SV",
+                "alpha3": "SLV",
+                "names": ["El Salvador"],
+                "abbreviation": "El. S."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GQ",
+                "alpha3": "GNQ",
+                "names": ["Equatorial Guinea"],
+                "abbreviation": "Eq. G."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "ER",
+                "alpha3": "ERI",
+                "names": ["Eritrea"],
+                "abbreviation": "Erit."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "EE",
+                "alpha3": "EST",
+                "names": ["Estonia"],
+                "abbreviation": "Est."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SZ",
+                "alpha3": "SWZ",
+                "names": ["Eswatini", "Swaziland"],
+                "abbreviation": "Swz."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "ET",
+                "alpha3": "ETH",
+                "names": ["Ethiopia"],
+                "abbreviation": "Eth."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "FK",
+                "alpha3": "FLK",
+                "names": ["Falkland Islands (the) [Malvinas]", "Falkland Islands"],
+                "abbreviation": "Flk. Is."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "FO",
+                "alpha3": "FRO",
+                "names": ["Faroe Islands"],
+                "abbreviation": "Faroe Is."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "FJ",
+                "alpha3": "FJI",
+                "names": ["Fiji"],
+                "abbreviation": "Fiji"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "FI",
+                "alpha3": "FIN",
+                "names": ["Finland"],
+                "abbreviation": "Fin."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "FR",
+                "alpha3": "FRA",
+                "names": ["France"],
+                "abbreviation": "Fr."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GF",
+                "alpha3": "GUF",
+                "names": ["French Guiana"],
+                "abbreviation": "Fr. Gu."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "PF",
+                "alpha3": "PYF",
+                "names": ["French Polynesia"],
+                "abbreviation": "Fr. Poly."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "TF",
+                "alpha3": "ATF",
+                "names": ["French Southern Territories"],
+                "abbreviation": "Fr. S.A.L."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GA",
+                "alpha3": "GAB",
+                "names": ["Gabon"],
+                "abbreviation": "Gabon"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GM",
+                "alpha3": "GMB",
+                "names": ["Gambia", "The Gambia"],
+                "abbreviation": "Gambia"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GE",
+                "alpha3": "GEO",
+                "names": ["Georgia"],
+                "abbreviation": "Geo."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "DE",
+                "alpha3": "DEU",
+                "names": ["Germany"],
+                "abbreviation": "Ger."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GH",
+                "alpha3": "GHA",
+                "names": ["Ghana"],
+                "abbreviation": "Ghana"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GI",
+                "alpha3": "GIB",
+                "names": ["Gibraltar"],
+                "abbreviation": "Gib."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GR",
+                "alpha3": "GRC",
+                "names": ["Greece"],
+                "abbreviation": "Greece"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GL",
+                "alpha3": "GRL",
+                "names": ["Greenland"],
+                "abbreviation": "Grlnd."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GD",
+                "alpha3": "GRD",
+                "names": ["Grenada"],
+                "abbreviation": "Gren."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GP",
+                "alpha3": "GLP",
+                "names": ["Guadeloupe"],
+                "abbreviation": "Guad."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GU",
+                "alpha3": "GUM",
+                "names": ["Guam"],
+                "abbreviation": "Guam"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GT",
+                "alpha3": "GTM",
+                "names": ["Guatemala"],
+                "abbreviation": "Guat."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GG",
+                "alpha3": "GGY",
+                "names": ["Guernsey"],
+                "abbreviation": "Guern."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GN",
+                "alpha3": "GIN",
+                "names": ["Guinea"],
+                "abbreviation": "Guin."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GW",
+                "alpha3": "GNB",
+                "names": ["Guinea-Bissau"],
+                "abbreviation": "GnB."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GY",
+                "alpha3": "GUY",
+                "names": ["Guyana"],
+                "abbreviation": "Guy."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "HT",
+                "alpha3": "HTI",
+                "names": ["Haiti"],
+                "abbreviation": "Haiti"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "HM",
+                "alpha3": "HMD",
+                "names": ["Heard Island and McDonald Islands"],
+                "abbreviation": "H.M.Is."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "VA",
+                "alpha3": "VAT",
+                "names": ["Holy See", "Vatican City"],
+                "abbreviation": "Vatican"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "HN",
+                "alpha3": "HND",
+                "names": ["Honduras"],
+                "abbreviation": "Hond."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "HK",
+                "alpha3": "HKG",
+                "names": ["Hong Kong"],
+                "abbreviation": "H.K."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "HU",
+                "alpha3": "HUN",
+                "names": ["Hungary"],
+                "abbreviation": "Hun."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "IS",
+                "alpha3": "ISL",
+                "names": ["Iceland"],
+                "abbreviation": "Iceland"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "IN",
+                "alpha3": "IND",
+                "names": ["India"],
+                "abbreviation": "India"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "ID",
+                "alpha3": "IDN",
+                "names": ["Indonesia"],
+                "abbreviation": "Indo."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "IR",
+                "alpha3": "IRN",
+                "names": ["Iran", "Iran (Islamic Republic of)"],
+                "abbreviation": "Iran"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "IQ",
+                "alpha3": "IRQ",
+                "names": ["Iraq"],
+                "abbreviation": "Iraq"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "IE",
+                "alpha3": "IRL",
+                "names": ["Ireland"],
+                "abbreviation": "Irl."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "IM",
+                "alpha3": "IMN",
+                "names": ["Isle of Man"],
+                "abbreviation": "I.O.M."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "IL",
+                "alpha3": "ISR",
+                "names": ["Israel"],
+                "abbreviation": "Isr."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "IT",
+                "alpha3": "ITA",
+                "names": ["Italy"],
+                "abbreviation": "It."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "JM",
+                "alpha3": "JAM",
+                "names": ["Jamaica"],
+                "abbreviation": "Jam."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "JP",
+                "alpha3": "JPN",
+                "names": ["Japan"],
+                "abbreviation": "Japan"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "JE",
+                "alpha3": "JEY",
+                "names": ["Jersey"],
+                "abbreviation": "Jey."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "JO",
+                "alpha3": "JOR",
+                "names": ["Jordan"],
+                "abbreviation": "Jord."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "KZ",
+                "alpha3": "KAZ",
+                "names": ["Kazakhstan"],
+                "abbreviation": "Kaz."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "KE",
+                "alpha3": "KEN",
+                "names": ["Kenya"],
+                "abbreviation": "Ken."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "KI",
+                "alpha3": "KIR",
+                "names": ["Kiribati"],
+                "abbreviation": "Kir."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "KP",
+                "alpha3": "PRK",
+                "names": ["Korea, The Democratic People's Republic of", "North Korea", "DPRK"],
+                "abbreviation": "N. Kor."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "KR",
+                "alpha3": "KOR",
+                "names": ["Korea, The People's Republic of", "South Korea", "ROK"],
+                "abbreviation": "S. Kor."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "KW",
+                "alpha3": "KWT",
+                "names": ["Kuwait"],
+                "abbreviation": "Kuwait"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "KG",
+                "alpha3": "KGZ",
+                "names": ["Kyrgyzstan"],
+                "abbreviation": "Kgz."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "LA",
+                "alpha3": "LAO",
+                "names": ["Lao People's Democratic Republic", "Laos"],
+                "abbreviation": "Laos"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "LV",
+                "alpha3": "LVA",
+                "names": ["Latvia"],
+                "abbreviation": "Lat."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "LB",
+                "alpha3": "LBN",
+                "names": ["Lebanon"],
+                "abbreviation": "Leb."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "LS",
+                "alpha3": "LSO",
+                "names": ["Lesotho"],
+                "abbreviation": "Les."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "LR",
+                "alpha3": "LBR",
+                "names": ["Liberia"],
+                "abbreviation": "Liberia"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "LY",
+                "alpha3": "LBY",
+                "names": ["Libya"],
+                "abbreviation": "Lby"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "LI",
+                "alpha3": "LIE",
+                "names": ["Liechtenstein"],
+                "abbreviation": "Liech."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "LT",
+                "alpha3": "LTU",
+                "names": ["Lithuania"],
+                "abbreviation": "Lith."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "LU",
+                "alpha3": "LUX",
+                "names": ["Luxembourg"],
+                "abbreviation": "Lux."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MO",
+                "alpha3": "MAC",
+                "names": ["Macao", "Macau"],
+                "abbreviation": "Macau"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MG",
+                "alpha3": "MDG",
+                "names": ["Madagascar"],
+                "abbreviation": "Mad."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MW",
+                "alpha3": "MWI",
+                "names": ["Malawi"],
+                "abbreviation": "Mal."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MY",
+                "alpha3": "MYS",
+                "names": ["Malaysia"],
+                "abbreviation": "Mala."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MV",
+                "alpha3": "MDV",
+                "names": ["Maldives"],
+                "abbreviation": "Mald."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "ML",
+                "alpha3": "MLI",
+                "names": ["Mali"],
+                "abbreviation": "Mali"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MT",
+                "alpha3": "MLT",
+                "names": ["Malta"],
+                "abbreviation": "Malta"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MH",
+                "alpha3": "MHL",
+                "names": ["Marshall Islands"],
+                "abbreviation": "M. Is."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MQ",
+                "alpha3": "MTQ",
+                "names": ["Martinique"],
+                "abbreviation": "Mtq."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MR",
+                "alpha3": "MRT",
+                "names": ["Mauritania"],
+                "abbreviation": "Mrt."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MU",
+                "alpha3": "MUS",
+                "names": ["Mauritius"],
+                "abbreviation": "Maur."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "YT",
+                "alpha3": "MYT",
+                "names": ["Mayotte"],
+                "abbreviation": "May."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MX",
+                "alpha3": "MEX",
+                "names": ["Mexico"],
+                "abbreviation": "Mex."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "FM",
+                "alpha3": "FSM",
+                "names": ["Micronesia (Federated States of)", "Micronesia"],
+                "abbreviation": "Micronesia"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MD",
+                "alpha3": "MDA",
+                "names": ["Moldova, Republic of", "Moldova"],
+                "abbreviation": "Mold."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MC",
+                "alpha3": "MCO",
+                "names": ["Monaco"],
+                "abbreviation": "Monaco"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MN",
+                "alpha3": "MNG",
+                "names": ["Mongolia"],
+                "abbreviation": "Mong."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "ME",
+                "alpha3": "MNE",
+                "names": ["Montenegro"],
+                "abbreviation": "Mont."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MS",
+                "alpha3": "MSR",
+                "names": ["Montserrat"],
+                "abbreviation": "Monst."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MA",
+                "alpha3": "MAR",
+                "names": ["Morocco"],
+                "abbreviation": "Mor."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MZ",
+                "alpha3": "MOZ",
+                "names": ["Mozambique"],
+                "abbreviation": "Moz."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MM",
+                "alpha3": "MMR",
+                "names": ["Myanmar", "Burma"],
+                "abbreviation": "Mya."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "NA",
+                "alpha3": "NAM",
+                "names": ["Namibia"],
+                "abbreviation": "Nam."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "NR",
+                "alpha3": "NRU",
+                "names": ["Nauru", "Naoero"],
+                "abbreviation": "Nauru"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "NP",
+                "alpha3": "NPL",
+                "names": ["Nepal"],
+                "abbreviation": "Nepal"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "NL",
+                "alpha3": "NLD",
+                "names": ["Netherlands", "Kingdom of the Netherlands", "Holland"],
+                "abbreviation": "Neth."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "NC",
+                "alpha3": "NCL",
+                "names": ["New Caledonia"],
+                "abbreviation": "N.C."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "NZ",
+                "alpha3": "NZL",
+                "names": ["New Zealand", "Aotearoa"],
+                "abbreviation": "N.Z."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "NI",
+                "alpha3": "NIC",
+                "names": ["Nicaragua"],
+                "abbreviation": "Nic."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "NE",
+                "alpha3": "NER",
+                "names": ["Niger"],
+                "abbreviation": "Niger"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "NG",
+                "alpha3": "NGA",
+                "names": ["Nigeria"],
+                "abbreviation": "Nig."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "NU",
+                "alpha3": "NIU",
+                "names": ["Niue"],
+                "abbreviation": "Niue"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "NF",
+                "alpha3": "NFK",
+                "names": ["Norfolk Island"],
+                "abbreviation": "Norfolk I."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MK",
+                "alpha3": "MKD",
+                "names": ["North Macedonia", "Macedonia"],
+                "abbreviation": "N. Mac."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MP",
+                "alpha3": "MNP",
+                "names": ["Northern Mariana Islands"],
+                "abbreviation": "N. Mar. Is."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "NO",
+                "alpha3": "NOR",
+                "names": ["Norway"],
+                "abbreviation": "Nor."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "OM",
+                "alpha3": "OMN",
+                "names": ["Oman"],
+                "abbreviation": "Oman"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "PK",
+                "alpha3": "PAK",
+                "names": ["Pakistan"],
+                "abbreviation": "Pak."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "PW",
+                "alpha3": "PLW",
+                "names": ["Palau"],
+                "abbreviation": "Palau"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "PS",
+                "alpha3": "PSE",
+                "names": ["Palestine, State of", "Palestine"],
+                "abbreviation": "Palestine"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "PA",
+                "alpha3": "PAN",
+                "names": ["Panama"],
+                "abbreviation": "Pan."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "PG",
+                "alpha3": "PNG",
+                "names": ["Papua New Guinea"],
+                "abbreviation": "P.N.G."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "PY",
+                "alpha3": "PRY",
+                "names": ["Paraguay"],
+                "abbreviation": "Para."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "PE",
+                "alpha3": "PER",
+                "names": ["Peru"],
+                "abbreviation": "Peru"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "PH",
+                "alpha3": "PHL",
+                "names": ["Philippines"],
+                "abbreviation": "Phil."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "PN",
+                "alpha3": "PCN",
+                "names": ["Pitcairn"],
+                "abbreviation": "Pit. Is."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "PL",
+                "alpha3": "POL",
+                "names": ["Poland"],
+                "abbreviation": "Pol."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "PT",
+                "alpha3": "PRT",
+                "names": ["Portugal"],
+                "abbreviation": "Port."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "PR",
+                "alpha3": "PRI",
+                "names": ["Puerto Rico"],
+                "abbreviation": "P. R."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "QA",
+                "alpha3": "QAT",
+                "names": ["Qatar"],
+                "abbreviation": "Qatar"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "RE",
+                "alpha3": "REU",
+                "names": ["Réunion", "Reunion"],
+                "abbreviation": "Reun."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "RO",
+                "alpha3": "ROU",
+                "names": ["Romania"],
+                "abbreviation": "Rom."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "RU",
+                "alpha3": "RUS",
+                "names": ["Russian Federation", "Russia"],
+                "abbreviation": "Rus."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "RW",
+                "alpha3": "RWA",
+                "names": ["Rwanda"],
+                "abbreviation": "Rwa."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "BL",
+                "alpha3": "BLM",
+                "names": ["Saint Barthélemy"],
+                "abbreviation": "St. B."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SH",
+                "alpha3": "SHN",
+                "names": ["Saint Helena", "Ascension Island", "Tristan da Cunha"],
+                "abbreviation": "St. H."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "KN",
+                "alpha3": "KNA",
+                "names": ["Saint Kitts and Nevis"],
+                "abbreviation": "St. K."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "LC",
+                "alpha3": "LCA",
+                "names": ["Saint Lucia"],
+                "abbreviation": "St. L."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "MF",
+                "alpha3": "MAF",
+                "names": ["Saint Martin (French part)", "Saint Martin"],
+                "abbreviation": "St. M."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "PM",
+                "alpha3": "SPM",
+                "names": ["Saint Pierre and Miquelon", "Saint Pierre & Miquelon"],
+                "abbreviation": "St. P."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "VC",
+                "alpha3": "VCT",
+                "names": ["Saint Vincent and the Grenadines"],
+                "abbreviation": "St. V."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "WS",
+                "alpha3": "WSM",
+                "names": ["Samoa"],
+                "abbreviation": "Samoa"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SM",
+                "alpha3": "SMR",
+                "names": ["San Marino"],
+                "abbreviation": "San M."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "ST",
+                "alpha3": "STP",
+                "names": ["Sao Tome and Principe"],
+                "abbreviation": "Sao T."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SA",
+                "alpha3": "SAU",
+                "names": ["Saudi Arabia", "Saudis"],
+                "abbreviation": "Saud."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SN",
+                "alpha3": "SEN",
+                "names": ["Senegal"],
+                "abbreviation": "Sen."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "RS",
+                "alpha3": "SRB",
+                "names": ["Serbia", "Republic of Serbia"],
+                "abbreviation": "Serb."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SC",
+                "alpha3": "SYC",
+                "names": ["Seychelles"],
+                "abbreviation": "Sey."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SL",
+                "alpha3": "SLE",
+                "names": ["Sierra Leone"],
+                "abbreviation": "S.L."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SG",
+                "alpha3": "SGP",
+                "names": ["Singapore"],
+                "abbreviation": "Sing."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SX",
+                "alpha3": "SXM",
+                "names": ["Sint Maarten (Dutch part)", "Sint Maarten"],
+                "abbreviation": "St. M."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SK",
+                "alpha3": "SVK",
+                "names": ["Slovakia"],
+                "abbreviation": "Svk."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SI",
+                "alpha3": "SVN",
+                "names": ["Slovenia"],
+                "abbreviation": "Slo."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SB",
+                "alpha3": "SLB",
+                "names": ["Solomon Islands"],
+                "abbreviation": "S. I."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SO",
+                "alpha3": "SOM",
+                "names": ["Somalia"],
+                "abbreviation": "Som."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "ZA",
+                "alpha3": "ZAF",
+                "names": ["South Africa"],
+                "abbreviation": "S. Afr."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GS",
+                "alpha3": "SGS",
+                "names": ["South Georgia", "South Georgia and the South Sandwich Islands", "South Sandwich Islands"],
+                "abbreviation": "S.G."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SS",
+                "alpha3": "SSD",
+                "names": ["South Sudan"],
+                "abbreviation": "S. Sudan"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "ES",
+                "alpha3": "ESP",
+                "names": ["Spain"],
+                "abbreviation": "Sp."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "LK",
+                "alpha3": "LKA",
+                "names": ["Sri Lanka", "Ceylon"],
+                "abbreviation": "Sri Lanka"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SD",
+                "alpha3": "SDN",
+                "names": ["Sudan"],
+                "abbreviation": "Sud."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SR",
+                "alpha3": "SUR",
+                "names": ["Suriname"],
+                "abbreviation": "Sur."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SJ",
+                "alpha3": "SJM",
+                "names": ["Svalbard and Jan Mayen", "Svalbard", "Jan Mayen"],
+                "abbreviation": "Svalbard"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SE",
+                "alpha3": "SWE",
+                "names": ["Sweden"],
+                "abbreviation": "Swed."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "CH",
+                "alpha3": "CHE",
+                "names": ["Switzerland"],
+                "abbreviation": "Switz."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "SY",
+                "alpha3": "SYR",
+                "names": ["Syria"],
+                "abbreviation": "Syria"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "TW",
+                "alpha3": "TWN",
+                "names": ["Taiwan (Province of China)", "Taiwan"],
+                "abbreviation": "Taiwan"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "TJ",
+                "alpha3": "TJK",
+                "names": ["Tajikistan"],
+                "abbreviation": "Tajik."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "TZ",
+                "alpha3": "TZA",
+                "names": ["Tanzania, the United Republic of", "Tanzania"],
+                "abbreviation": "Tanz."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "TH",
+                "alpha3": "THA",
+                "names": ["Thailand"],
+                "abbreviation": "Thai."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "TL",
+                "alpha3": "TLS",
+                "names": ["Timor-Leste", "East Timor"],
+                "abbreviation": "Timor-Leste"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "TG",
+                "alpha3": "TGO",
+                "names": ["Togo"],
+                "abbreviation": "Togo"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "TK",
+                "alpha3": "TKL",
+                "names": ["Tokelau"],
+                "abbreviation": "Tokelau"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "TO",
+                "alpha3": "TON",
+                "names": ["Tonga"],
+                "abbreviation": "Tonga"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "TT",
+                "alpha3": "TTO",
+                "names": ["Trinidad and Tobago"],
+                "abbreviation": "Trin. & Tob."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "TN",
+                "alpha3": "TUN",
+                "names": ["Tunisia"],
+                "abbreviation": "Tun."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "TR",
+                "alpha3": "TUR",
+                "names": ["Türkiye", "Turkey"],
+                "abbreviation": "Turk."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "TM",
+                "alpha3": "TKM",
+                "names": ["Turkmenistan"],
+                "abbreviation": "Turkm."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "TC",
+                "alpha3": "TCA",
+                "names": ["Turks and Caicos Islands"],
+                "abbreviation": "T. & C. Is."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "TV",
+                "alpha3": "TUV",
+                "names": ["Tuvalu"],
+                "abbreviation": "Tuvalu"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "UG",
+                "alpha3": "UGA",
+                "names": ["Uganda"],
+                "abbreviation": "Uganda"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "UA",
+                "alpha3": "UKR",
+                "names": ["Ukraine"],
+                "abbreviation": "Ukr."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "AE",
+                "alpha3": "ARE",
+                "names": ["United Arab Emirates"],
+                "abbreviation": "U.A.E."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "GB",
+                "alpha3": "GBR",
+                "names": ["United Kingdom", "United Kingdom of Great Britain and Northern Ireland"],
+                "abbreviation": "U.K."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "UM",
+                "alpha3": "UMI",
+                "names": ["United States Minor Outlying Islands"],
+                "abbreviation": "U.S. Minor Outlying Is."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "US",
+                "alpha3": "USA",
+                "names": ["United States", "United States of America", "America"],
+                "abbreviation": "U.S.A."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "UY",
+                "alpha3": "URY",
+                "names": ["Uruguay"],
+                "abbreviation": "Uruguay"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "UZ",
+                "alpha3": "UZB",
+                "names": ["Uzbekistan"],
+                "abbreviation": "Uzbek."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "VU",
+                "alpha3": "VUT",
+                "names": ["Vanuatu", "Republic of Vanuatu"],
+                "abbreviation": "Van."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "VE",
+                "alpha3": "VEN",
+                "names": ["Venezuela", "Venezuela (Bolivarian Republic of)"],
+                "abbreviation": "Ven."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "VN",
+                "alpha3": "VNM",
+                "names": ["Viet Nam", "Vietnam"],
+                "abbreviation": "Vietnam"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "VG",
+                "alpha3": "VGB",
+                "names": ["Virgin Islands (British)", "British Virgin Islands"],
+                "abbreviation": "B. V. Is."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "VI",
+                "alpha3": "VIR",
+                "names": ["Virgin Islands (U.S.)", "United States Virgin Islands"],
+                "abbreviation": "U.S. V. Is."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "WF",
+                "alpha3": "WLF",
+                "names": ["Wallis and Futuna"],
+                "abbreviation": "W. & F. Is."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "EH",
+                "alpha3": "ESH",
+                "names": ["Western Sahara"],
+                "abbreviation": "W. Sahara"
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "YE",
+                "alpha3": "YEM",
+                "names": ["Yemen"],
+                "abbreviation": "Yem."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "ZM",
+                "alpha3": "ZMB",
+                "names": ["Zambia"],
+                "abbreviation": "Zam."
+            }
+        },
+        {
+            "type": "Feature",
+            "properties": {
+                "alpha2": "ZW",
+                "alpha3": "ZWE",
+                "names": ["Zimbabwe"],
+                "abbreviation": "Zim."
+            }
+        }
+    ]
+}

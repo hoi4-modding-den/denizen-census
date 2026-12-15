@@ -1,0 +1,135 @@
+"use server";
+
+import { auth, getCensusIdentity } from "@/auth";
+import { pool } from "@/app/db";
+import { redirect } from "next/navigation";
+import { CensusSection, isSectionId, loadSection, sectionIds } from "./sections";
+
+type StoredAnswers = Record<string, string | string[]>;
+
+function validateSectionAnswers(section: CensusSection, formData: FormData,): StoredAnswers {
+    const answers: StoredAnswers = {};
+
+    for (const question of section.questions) {
+        const values = formData.getAll(question.id).filter((v): v is string => typeof v === "string").map((v) => v.trim());
+
+        if (question.type === "captcha") continue;
+
+        if (question.required && values.every((v) => v === "")) {
+            throw new Error(`Missing required answer for question ${question.id}`);
+        }
+
+        const value = values[0] ?? "";
+
+        switch (question.type) {
+            case "inputField":
+                if (question.inputType === "number" && value && !Number.isFinite(Number(value))) {
+                throw new Error(`Invalid number: ${question.label}`);
+                }
+                answers[question.id] = value;
+                break;
+
+            case "multipleChoice": {
+                const allowed = new Set(question.options.map((option) => option.value));
+                if (values.some((answer) => !allowed.has(answer))) {
+                throw new Error(`Invalid option: ${question.label}`);
+                }
+                if (question.mode === "single" && values.length > 1) {
+                throw new Error(`Select one option: ${question.label}`);
+                }
+                answers[question.id] = question.mode === "multiple" ? values : value;
+                break;
+            }
+
+            case "dropdown":
+                if (value && !question.options.some((option) => option.value === value)) {
+                throw new Error(`Invalid option: ${question.label}`);
+                }
+                answers[question.id] = value;
+                break;
+
+            case "linearScale": {
+                const score = Number(value);
+                if (value && (!Number.isInteger(score) || score < question.min || score > question.max)) {
+                throw new Error(`Invalid scale value: ${question.label}`);
+                }
+                answers[question.id] = value;
+                break;
+            }
+        }
+    }
+
+    return answers;
+}
+
+async function verifyHCaptcha(token: string): Promise<boolean> {
+    const secret = process.env.HCAPTCHA_SECRET;
+    const sitekey = process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY;
+
+    if (!token || !secret || !sitekey) return false;
+
+    const response = await fetch("https://api.hcaptcha.com/siteverify", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ secret, response: token, sitekey }),
+        signal: AbortSignal.timeout(5000),
+    });
+
+    if (!response.ok) return false;
+
+    const result: { success?: boolean } = await response.json();
+    return result.success === true;
+}
+
+export async function saveSection(sectionId: string, formData: FormData) {
+    if (!isSectionId(sectionId)) throw new Error(`Invalid sectionId: ${sectionId}`);
+
+    const session = await auth();
+    const identity = getCensusIdentity(session);
+    if (!identity) redirect("/");
+
+    const section = await loadSection(sectionId);
+
+    const answers = validateSectionAnswers(section, formData);
+
+    const direction = formData.get("direction");
+    if (direction !== "previous" && direction !== "next" && direction !== "submit") {
+        throw new Error("Invalid navigation direction");
+    }
+
+    const isFinalSubmit = sectionId === "submission" && direction === "submit";
+    if (direction === "submit" && !isFinalSubmit) {
+        throw new Error("Only the final section can submit the census");
+    }
+
+    if (isFinalSubmit) {
+        const token = String(formData.get("h-captcha-response") ?? "").trim();
+        if (!token || !(await verifyHCaptcha(token))) {
+            throw new Error("Captcha verification failed");
+        }
+    }
+
+    const year = Number(process.env.CENSUS_YEAR);
+    if (!Number.isInteger(year)) throw new Error("CENSUS_YEAR is not set or invalid");
+
+      const result = await pool.query(
+        `INSERT INTO census_submissions
+        (census_identity, census_year, answers, status, submitted_at)
+        VALUES ($1, $2, $3::jsonb, $4,
+        CASE WHEN $4 = 'submitted' THEN now() ELSE NULL END)
+        ON CONFLICT (census_identity, census_year) DO UPDATE
+        SET answers = census_submissions.answers || EXCLUDED.answers,
+            status = EXCLUDED.status,
+            updated_at = now(),
+            submitted_at = EXCLUDED.submitted_at
+        WHERE census_submissions.status = 'draft'
+        RETURNING status`,
+    [identity, year, JSON.stringify(answers), isFinalSubmit ? "submitted" : "draft"],);
+
+    if (result.rowCount === 0) throw new Error("This census submission has already been submitted and cannot be modified");
+    if (isFinalSubmit) redirect("/census/thank-you");
+
+    const index = sectionIds.indexOf(sectionId);
+    const targetIndex = direction === "next" ? index + 1 : index - 1;
+    redirect(`/census/${sectionIds[targetIndex] ?? sectionId}`);
+}
