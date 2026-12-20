@@ -32,6 +32,11 @@ async function SettingsContent() {
 
     const settings = await getSettingsView();
 
+    const providerNames = {
+        "google": "Google",
+        "discord": "Discord",
+    }
+
     return (
         <Container maxWidth="md" sx={{ py: 5 }}>
             <Stack spacing={3}>
@@ -58,7 +63,7 @@ async function SettingsContent() {
                             </Button>
                         ) : (
                             <form action={beginProviderLink.bind(null, provider)}>
-                            <Button type="submit" variant="contained">Link {provider}</Button>
+                            <Button type="submit" variant="contained">Link {providerNames[provider]}</Button>
                             </form>
                         )}
                         </Stack>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
+import { connection } from "next/server";
 import ThemeProvider from "./theme/ThemeProvider";
 import "./globals.css";
 import { Box } from "@mui/material";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 async function AuthenticatedNavbar() {
+  await connection();
   const session = await auth();
   return <AppNavbar authenticated={!!session?.user} />;
 }

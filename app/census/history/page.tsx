@@ -77,6 +77,7 @@ async function HistoryContent() {
       {rows.map((row: {
         census_year: number;
         submitted_at: string | Date;
+        closes_at: string | Date | null;
         editable: boolean;
         results_published: boolean;
       }) => (
@@ -113,7 +114,9 @@ async function HistoryContent() {
                 </Button>
               ) : (
                 <Typography color="text.secondary">
-                  Results not published yet
+                  {row.closes_at && !row.editable
+                    ? "Submission period closed"
+                    : "Results not published yet"}
                 </Typography>
               )}
 

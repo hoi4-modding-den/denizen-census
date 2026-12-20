@@ -1,4 +1,6 @@
-import { signIn } from "@/auth";
+import { Suspense } from "react";
+import { connection } from "next/server";
+import { auth } from "@/auth";
 import {
   Box,
   Button,
@@ -7,6 +9,20 @@ import {
 } from "@mui/material";
 
 export default function HomePage() {
+  return (
+    <Suspense fallback={<HomeContent authenticated={false} />}>
+      <AuthenticatedHomeContent />
+    </Suspense>
+  );
+}
+
+async function AuthenticatedHomeContent() {
+  await connection();
+  const session = await auth();
+  return <HomeContent authenticated={!!session?.user} />;
+}
+
+function HomeContent({ authenticated }: { authenticated: boolean }) {
   return (
     <Box
       component="main"
@@ -57,14 +73,43 @@ export default function HomePage() {
         </Stack>
 
         <Stack spacing={1.5} sx={{ width: "min(420px, 100%)" }}>
-          <Button
-            href="/sign-in"
-            fullWidth
-            variant="contained"
-            size="large"
-          >
-            Sign in
-          </Button>
+          {authenticated ? (
+            <>
+              <Button
+                href="/census"
+                fullWidth
+                variant="contained"
+                size="large"
+              >
+                Continue census
+              </Button>
+              <Button
+                href="/census/history"
+                fullWidth
+                variant="outlined"
+                size="large"
+              >
+                My submissions
+              </Button>
+              <Button
+                href="/settings"
+                fullWidth
+                variant="text"
+                size="large"
+              >
+                Account settings
+              </Button>
+            </>
+          ) : (
+            <Button
+              href="/sign-in"
+              fullWidth
+              variant="contained"
+              size="large"
+            >
+              Sign in
+            </Button>
+          )}
 
           <Button
             href="/privacy"
