@@ -1,4 +1,8 @@
-import { NextAuth, type Account, type DefaultSession, type Session } from "next-auth";
+import NextAuth, {
+  type Account,
+  type DefaultSession,
+  type Session,
+} from "next-auth";
 import type { JWT } from "next-auth/jwt";
 import Discord from "next-auth/providers/discord";
 import Google from "next-auth/providers/google";
