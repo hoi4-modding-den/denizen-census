@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
   Box,
@@ -106,7 +105,7 @@ async function HistoryContent() {
             >
               {row.results_published ? (
                 <Button
-                  component={Link}
+                  component="a"
                   href={`/census/results/${row.census_year}`}
                   variant="outlined"
                 >

@@ -53,7 +53,7 @@ function HomeContent({ authenticated }: { authenticated: boolean }) {
               textAlign: "left",
             }}
           >
-            Complete the annual census covering demographics,
+            Complete the annual denizen census covering demographics,
             interests, modding preferences, and the HOI4 Modding Den
             community. Sign in once to save drafts, submit responses,
             and view your private submission history.
@@ -67,8 +67,7 @@ function HomeContent({ authenticated }: { authenticated: boolean }) {
             }}
           >
             When submissions close, aggregate results, charts, and
-            country summaries are published without displaying
-            individual text responses.
+            country summaries are published to the Results page.
           </Typography>
         </Stack>
 
@@ -81,7 +80,7 @@ function HomeContent({ authenticated }: { authenticated: boolean }) {
                 variant="contained"
                 size="large"
               >
-                Continue census
+                Continue Census
               </Button>
               <Button
                 href="/census/history"
@@ -89,15 +88,7 @@ function HomeContent({ authenticated }: { authenticated: boolean }) {
                 variant="outlined"
                 size="large"
               >
-                My submissions
-              </Button>
-              <Button
-                href="/settings"
-                fullWidth
-                variant="text"
-                size="large"
-              >
-                Account settings
+                View My Submissions
               </Button>
             </>
           ) : (
