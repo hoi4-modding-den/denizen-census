@@ -107,12 +107,13 @@ export async function removeProviderLink(value: Provider) {
   redirect("/settings");
 }
 
-function getPendingLink(session: Awaited<ReturnType<typeof auth>>) {
+function getPendingLink(session: unknown) {
   const sessionWithPending = session as {
     user?: {
     pendingAccountLink?: PendingAccountLink;
     };
   } | null;
+  
   return sessionWithPending?.user?.pendingAccountLink;
 }
 

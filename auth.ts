@@ -105,7 +105,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       Google,
     ],
     callbacks: {
-      async jwt({ token, account }: { token: JWT; account: Account | null | undefined}) {
+      async jwt({ token, account }: { token: JWT; account?: Account | null }) {
         const censusToken = token as typeof token & {
           censusIdentity?: string;
           pendingAccountLink?: PendingAccountLink;
