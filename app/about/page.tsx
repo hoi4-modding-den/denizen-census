@@ -1,9 +1,8 @@
-import Link from "next/link";
 import {
-    Button,
+  Button,
   Container,
   Divider,
-  Link as MuiLink,
+  Link,
   Paper,
   Stack,
   Typography,
@@ -63,14 +62,14 @@ export default function AboutPage() {
               Historical results remain available for comparison across years.
             </Typography>
 
-            <MuiLink component={Link} href="/census/results">
+            <Link href="/census/results">
               View published results
-            </MuiLink>
+            </Link>
 
             <Divider />
 
             <Button
-                type="link"
+                component="a"
                 variant="contained"
                 href="/privacy"
             >
