@@ -48,13 +48,14 @@ async function HistoryContent() {
 
   const { rows } = await pool.query(
     `SELECT
-       s.census_year,
-       s.answers,
-       s.submitted_at,
-       f.closes_at,
-       f.closes_at > now() AS editable
+        s.census_year,
+        s.answers,
+        s.submitted_at,
+        f.closes_at,
+        COALESCE(f.closes_at > now(), false) AS editable,
+        COALESCE(f.closes_at <= now(), false) AS results_published
      FROM census_submissions s
-     JOIN census_forms f USING (census_year)
+     LEFT JOIN census_forms f USING (census_year)
      WHERE s.census_identity = $1
        AND s.status = 'submitted'
      ORDER BY s.census_year DESC`,
@@ -77,6 +78,7 @@ async function HistoryContent() {
         census_year: number;
         submitted_at: string | Date;
         editable: boolean;
+        results_published: boolean;
       }) => (
         <Paper
           key={row.census_year}
@@ -101,13 +103,19 @@ async function HistoryContent() {
               direction={{ xs: "column", sm: "row" }}
               spacing={1}
             >
-              <Button
-                component={Link}
-                href={`/census/results/${row.census_year}`}
-                variant="outlined"
-              >
-                View results
-              </Button>
+              {row.results_published ? (
+                <Button
+                  component={Link}
+                  href={`/census/results/${row.census_year}`}
+                  variant="outlined"
+                >
+                  View results
+                </Button>
+              ) : (
+                <Typography color="text.secondary">
+                  Results not published yet
+                </Typography>
+              )}
 
               {row.editable && (
                 <>

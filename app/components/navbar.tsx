@@ -15,26 +15,31 @@ import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import MenuIcon from "@mui/icons-material/Menu";
 import LoginIcon from "@mui/icons-material/Login";
+import LogoutIcon from "@mui/icons-material/Logout";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useThemeMode } from "../theme/ThemeProvider";
+import { signOut } from "next-auth/react";
 
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Census", href: "/census" },
-  { label: "My Submissions", href: "/census/history" },
   { label: "Results", href: "/census/results" },
   { label: "About", href: "/about" },
 ];
 
 const userAuthEnabled = process.env.NEXT_PUBLIC_FEATURE_USER_AUTH === "true";
 
-export default function AppNavbar() {
+export default function AppNavbar({authenticated, }: { authenticated: boolean; }) {
   const pathname = usePathname();
   const { mode, toggleTheme } = useThemeMode();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const nextMode = mode === "dark" ? "light" : "dark";
+
+  const visibleNavLinks = authenticated ?
+    [...navLinks, {label: "My Submissions", href: "/census/history"}, { label: "Settings", href: "/settings" }] :
+    navLinks;
 
   const isActive = (href: string) => {
     if (href === "/") {
@@ -127,7 +132,7 @@ export default function AppNavbar() {
             spacing={1}
             sx={{ display: { xs: "none", md: "flex" }, alignItems: "center" }}
           >
-            {navLinks.map((item) => (
+            {visibleNavLinks.map((item) => (
               <Button
                 key={item.href}
                 component={Link}
@@ -144,7 +149,15 @@ export default function AppNavbar() {
                 {item.label}
               </Button>
             ))}
-            {userAuthEnabled && (
+            {authenticated ? (
+              <IconButton
+                onClick={() => signOut({ callbackUrl: "/" })}
+                aria-label="Sign out"
+                title="Sign out"
+              >
+                <LogoutIcon />
+              </IconButton>
+            ) : userAuthEnabled ? (
               <IconButton
                 component={Link}
                 href="/api/auth/signin"
@@ -154,7 +167,7 @@ export default function AppNavbar() {
               >
                 <LoginIcon />
               </IconButton>
-            )}
+            ) : null}
             <IconButton
               onClick={toggleTheme}
               aria-label={`Switch to ${nextMode} mode`}
@@ -204,7 +217,7 @@ export default function AppNavbar() {
           <Typography variant="overline" sx={{ color: "secondary.main", px: 1 }}>
             NAVIGATION
           </Typography>
-          {navLinks.map((item) => (
+          {visibleNavLinks.map((item) => (
             <Button
               key={item.href}
               component={Link}
@@ -219,16 +232,25 @@ export default function AppNavbar() {
               {item.label}
             </Button>
           ))}
-          {userAuthEnabled && (
-            <Button
-              component={Link}
-              href="/api/auth/signin"
-              startIcon={<LoginIcon />}
-              sx={{ justifyContent: "flex-start" }}
-            >
-              Sign in
-            </Button>
-          )}
+          {authenticated ? (
+              <IconButton
+                onClick={() => signOut({ callbackUrl: "/" })}
+                aria-label="Sign out"
+                title="Sign out"
+              >
+                <LogoutIcon />
+              </IconButton>
+            ) : userAuthEnabled ? (
+              <IconButton
+                component={Link}
+                href="/api/auth/signin"
+                aria-label="Sign in"
+                title="Sign in"
+                color="inherit"
+              >
+                <LoginIcon />
+              </IconButton>
+            ) : null}
         </Stack>
       </Drawer>
     </>

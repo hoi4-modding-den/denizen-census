@@ -126,7 +126,7 @@ export async function saveSection(sectionId: string, formData: FormData) {
         RETURNING status`,
     [identity, year, JSON.stringify(answers), isFinalSubmit ? "submitted" : "draft"],);
 
-    if (result.rowCount === 0) throw new Error("This census submission has already been submitted and cannot be modified");
+    if (result.rowCount === 0) redirect("/census/history?notice=already-submitted");
     if (isFinalSubmit) redirect("/census/thank-you");
 
     const index = sectionIds.indexOf(sectionId);
