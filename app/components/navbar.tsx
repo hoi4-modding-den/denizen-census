@@ -18,7 +18,6 @@ import LoginIcon from "@mui/icons-material/Login";
 import LogoutIcon from "@mui/icons-material/Logout";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useThemeMode } from "../theme/ThemeProvider";
 import { signOut } from "next-auth/react";
 
@@ -32,7 +31,6 @@ const navLinks = [
 const userAuthEnabled = process.env.NEXT_PUBLIC_FEATURE_USER_AUTH === "true";
 
 export default function AppNavbar({authenticated, }: { authenticated: boolean; }) {
-  const pathname = usePathname();
   const { mode, toggleTheme } = useThemeMode();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const nextMode = mode === "dark" ? "light" : "dark";
@@ -40,18 +38,6 @@ export default function AppNavbar({authenticated, }: { authenticated: boolean; }
   const visibleNavLinks = authenticated ?
     [...navLinks, {label: "My Submissions", href: "/census/history"}, { label: "Settings", href: "/settings" }] :
     navLinks;
-
-  const isActive = (href: string) => {
-    if (href === "/") {
-      return pathname === "/";
-    }
-
-    if (href === "/census") {
-      return pathname === "/census";
-    }
-
-    return pathname === href || pathname.startsWith(`${href}/`);
-  };
 
   return (
     <>
@@ -137,11 +123,8 @@ export default function AppNavbar({authenticated, }: { authenticated: boolean; }
                 key={item.href}
                 component={Link}
                 href={item.href}
-                aria-current={isActive(item.href) ? "page" : undefined}
                 sx={{
-                  color: isActive(item.href) ? "primary.main" : "text.secondary",
-                  borderBottom: "2px solid",
-                  borderColor: isActive(item.href) ? "secondary.main" : "transparent",
+                  color: "text.secondary",
                   borderRadius: 0,
                   px: 1.5,
                 }}
@@ -223,10 +206,9 @@ export default function AppNavbar({authenticated, }: { authenticated: boolean; }
               component={Link}
               href={item.href}
               onClick={() => setMobileMenuOpen(false)}
-              aria-current={isActive(item.href) ? "page" : undefined}
               sx={{
                 justifyContent: "flex-start",
-                color: isActive(item.href) ? "primary.main" : "text.primary",
+                color: "text.secondary",
               }}
             >
               {item.label}
