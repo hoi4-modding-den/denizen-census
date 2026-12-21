@@ -1,3 +1,4 @@
+import { auth, getCensusIdentity } from "@/auth";
 import { Box, Container, Stack, Typography } from "@mui/material";
 import { notFound, redirect } from "next/navigation";
 import { isSectionId, loadSection, sectionIds } from "../sections";
