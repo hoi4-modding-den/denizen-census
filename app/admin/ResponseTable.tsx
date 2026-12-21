@@ -2,9 +2,9 @@
 
 import { Fragment, useState } from "react";
 import {
+    Box,
     Button,
     Divider,
-    Stack,
     TableBody,
     TableCell,
     TableRow,
@@ -97,9 +97,19 @@ export default function ResponseTable({
                             <TableRow>
                                 <TableCell colSpan={5} sx={{ py: 3, bgcolor: "action.hover" }}>
                                     <Divider sx={{ mb: 2 }} />
-                                    <Stack spacing={2}>
+                                    <Box
+                                        sx={{
+                                            display: "grid",
+                                            gridTemplateColumns: {
+                                                xs: "1fr",
+                                                sm: "repeat(2, minmax(0, 1fr))",
+                                                lg: "repeat(3, minmax(0, 1fr))",
+                                            },
+                                            gap: 3,
+                                        }}
+                                    >
                                         {questions.map(({ section, question }) => (
-                                            <Stack key={question.id} spacing={0.25}>
+                                            <Box key={question.id}>
                                                 <Typography variant="caption" color="text.secondary">
                                                     {section.sectionTitle}
                                                 </Typography>
@@ -109,11 +119,11 @@ export default function ResponseTable({
                                                 <Typography variant="body2">
                                                     {formatAnswer(question, row.answers[question.id])}
                                                 </Typography>
-                                            </Stack>
+                                            </Box>
                                         ))}
                                         {Object.entries(row.answers).map(([id, answer]) =>
                                             knownIds.has(id) || id === "captcha" ? null : (
-                                                <Stack key={id} spacing={0.25}>
+                                                <Box key={id}>
                                                     <Typography variant="caption" color="text.secondary">
                                                         Unmapped answer
                                                     </Typography>
@@ -123,10 +133,10 @@ export default function ResponseTable({
                                                     <Typography variant="body2">
                                                         {formatAnswer(undefined, answer)}
                                                     </Typography>
-                                                </Stack>
+                                                </Box>
                                             ),
                                         )}
-                                    </Stack>
+                                    </Box>
                                 </TableCell>
                             </TableRow>
                         )}

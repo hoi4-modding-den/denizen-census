@@ -141,12 +141,18 @@ export async function getAdminResponses(filters: AdminFilters) {
     const sortable = new Set(["submitted_at", "updated_at", "census_year"]);
     const sort = sortable.has(filters.sort ?? "") ? filters.sort : "submitted_at";
     const order = filters.order === "asc" ? "ASC" : "DESC";
-    const countResult = await pool.query(
-        `SELECT count(*)::integer AS count
-        FROM census_submissions
-        ${where}`,
-        values,
-    );
+    const [countResult, overallCountResult] = await Promise.all([
+        pool.query(
+            `SELECT count(*)::integer AS count
+            FROM census_submissions
+            ${where}`,
+            values,
+        ),
+        pool.query(
+            `SELECT count(*)::integer AS count
+            FROM census_submissions`,
+        ),
+    ]);
     
     values.push(filters.pageSize);
     const pageSizeIndex = values.length;
@@ -179,5 +185,6 @@ export async function getAdminResponses(filters: AdminFilters) {
             updated_at: string;
         }>,
         total: countResult.rows[0].count as number,
+        overallTotal: overallCountResult.rows[0].count as number,
     };
 }

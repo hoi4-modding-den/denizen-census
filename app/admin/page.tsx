@@ -23,6 +23,9 @@ import {
 import ResponseTable, { type AdminResponseRow } from "./ResponseTable";
 import { Suspense } from "react";
 
+import FirstPageIcon from "@mui/icons-material/FirstPage";
+import LastPageIcon from "@mui/icons-material/LastPage";
+
 type SearchParams = {
     error?: string;
     year?: string;
@@ -233,7 +236,7 @@ async function AdminContent({
         </Paper>
 
         <Typography color="text.secondary">
-          {data.total} responses
+          {data.total} {data.total === 1 ? "response" : "responses"} / {data.overallTotal} {data.overallTotal === 1 ? "response" : "responses"}
         </Typography>
 
         <Paper variant="outlined" sx={{ overflowX: "auto" }}>
@@ -257,21 +260,43 @@ async function AdminContent({
 
         <Stack direction="row" spacing={1}>
           {page > 1 && (
+            <>
+            <Button
+                href={`/admin?page=1&${exportQuery}`}
+                variant="outlined"
+            >
+              <FirstPageIcon fontSize="small" />
+            </Button>
+
             <Button
               href={`/admin?page=${page - 1}&${exportQuery}`}
               variant="outlined"
             >
               Previous
             </Button>
+            </>
           )}
 
+          <Typography color="text.secondary" sx={{ alignSelf: "center" }}>
+            Page {page} of {Math.ceil(data.total / pageSize)}
+          </Typography>
+
           {page * pageSize < data.total && (
+            <>
             <Button
               href={`/admin?page=${page + 1}&${exportQuery}`}
               variant="outlined"
             >
               Next
             </Button>
+
+            <Button
+                href={`/admin?page=${Math.ceil(data.total / pageSize)}&${exportQuery}`}
+                variant="outlined"
+            >
+                <LastPageIcon fontSize="small" />
+            </Button>
+            </>
           )}
         </Stack>
       </Stack>
