@@ -31,8 +31,6 @@
     "showdown": "^2.1.0"
   },
   "devDependencies": {
-    "@next/swc-wasm-nodejs": "^16.5.1",
-    "@next/swc-win32-x64-msvc": "^16.5.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/pg": "^8.23.1",
