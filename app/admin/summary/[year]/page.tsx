@@ -12,6 +12,7 @@ import {
     Typography,
 } from "@mui/material";
 import { Suspense } from "react";
+import { connection } from "next/server";
 import { notFound } from "next/navigation";
 import countries from "@/app/components/censusQuestions/countries.json";
 import { isAdmin } from "../../access";
@@ -65,6 +66,8 @@ async function AdminSummaryContent({
 }: {
     params: Promise<{ year: string }>;
 }) {
+    await connection();
+
     if (!(await isAdmin())) notFound();
 
     const { year: yearParam } = await params;

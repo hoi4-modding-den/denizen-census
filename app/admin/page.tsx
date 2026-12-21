@@ -6,23 +6,21 @@ import {
     Paper,
     Stack,
     Table,
-    TableBody,
     TableCell,
     TableHead,
     TableRow,
     TextField,
     Typography,
 } from "@mui/material";
+import { connection } from "next/server";
 import { isAdmin } from "./access";
 import { loginAdmin, logoutAdmin } from "./actions";
 import {
   getAdminResponses,
   getAdminSnapshots,
   getAdminYears,
-  type AdminQuestion,
-  type AdminSection,
 } from "./data";
-import countries from "@/app/components/censusQuestions/countries.json";
+import ResponseTable, { type AdminResponseRow } from "./ResponseTable";
 import { Suspense } from "react";
 
 type SearchParams = {
@@ -35,82 +33,6 @@ type SearchParams = {
     page?: string;
 }
 
-const countryNames = new Map(
-    Object.values(countries).flatMap((region) =>
-        region.countries.map((country) => [country.code, country.label] as const),
-    ),
-);
-
-function formatAnswer(question: AdminQuestion | undefined, answer: unknown) {
-    if (answer === null || answer === undefined || answer === "") return "No answer";
-
-    const values = Array.isArray(answer) ? answer : [answer];
-    const labels = values.map((value) => {
-        if (typeof value !== "string" && typeof value !== "number") {
-            return JSON.stringify(value);
-        }
-
-        const text = String(value);
-        if (question?.id === "country") return countryNames.get(text) ?? text;
-
-        const option = question?.options?.find((candidate) => candidate.value === text);
-        return option?.label ?? text;
-    });
-
-    return labels.join(", ");
-}
-
-function AnswerDetails({
-    answers,
-    sections,
-}: {
-    answers: Record<string, unknown>;
-    sections: AdminSection[];
-}) {
-    const questions = sections.flatMap((section) =>
-        section.questions
-            .filter((question) => question.type !== "captcha")
-            .map((question) => ({ section, question })),
-    );
-
-    const knownIds = new Set(questions.map(({ question }) => question.id));
-
-    return (
-        <details>
-            <summary>View answers</summary>
-            <Stack spacing={1} sx={{ py: 1, minWidth: 360 }}>
-                {questions.map(({ section, question }) => (
-                    <Stack key={question.id} spacing={0.25}>
-                        <Typography variant="caption" color="text.secondary">
-                            {section.sectionTitle}
-                        </Typography>
-                        <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                            {question.label}
-                        </Typography>
-                        <Typography variant="body2">
-                            {formatAnswer(question, answers[question.id])}
-                        </Typography>
-                    </Stack>
-                ))}
-                {Object.entries(answers).map(([id, answer]) =>
-                    knownIds.has(id) || id === "captcha" ? null : (
-                        <Stack key={id} spacing={0.25}>
-                            <Typography variant="caption" color="text.secondary">
-                                Unmapped answer
-                            </Typography>
-                            <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                                {id}
-                            </Typography>
-                            <Typography variant="body2">
-                                {formatAnswer(undefined, answer)}
-                            </Typography>
-                        </Stack>
-                    ),
-                )}
-            </Stack>
-        </details>
-    );
-}
 
 export default function AdminPage({
     searchParams,
@@ -133,6 +55,8 @@ async function AdminContent({
 }: {
   searchParams: Promise<SearchParams>;
 }) {
+  await connection();
+
   const params = await searchParams;
 
   if (!(await isAdmin())) {
@@ -324,28 +248,10 @@ async function AdminContent({
               </TableRow>
             </TableHead>
 
-            <TableBody>
-              {data.rows.map((row) => (
-                <TableRow key={`${row.census_year}:${row.census_identity}`}>
-                  <TableCell sx={{ fontFamily: "monospace" }}>
-                    {row.census_identity}
-                  </TableCell>
-                  <TableCell>{row.census_year}</TableCell>
-                  <TableCell>{row.status}</TableCell>
-                  <TableCell>
-                    {row.submitted_at
-                      ? new Date(row.submitted_at).toLocaleString()
-                      : "Not submitted"}
-                  </TableCell>
-                  <TableCell sx={{ minWidth: 360 }}>
-                    <AnswerDetails
-                      answers={row.answers}
-                      sections={snapshots.get(row.census_year) ?? []}
-                    />
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
+            <ResponseTable
+              rows={data.rows as AdminResponseRow[]}
+              snapshots={snapshots}
+            />
           </Table>
         </Paper>
 
