@@ -105,14 +105,25 @@ export default function ResponseTable({
                                                 sm: "repeat(2, minmax(0, 1fr))",
                                                 lg: "repeat(3, minmax(0, 1fr))",
                                             },
-                                            gap: 3,
+                                            columnGap: 0,
+                                            rowGap: 3,
+                                            "& > *": {
+                                                px: { sm: 2, lg: 2 },
+                                            },
+                                            "& > *:not(:last-child)": {
+                                                borderRight: {
+                                                    sm: "1px solid",
+                                                    lg: "1px solid",
+                                                },
+                                                borderColor: {
+                                                    sm: "divider",
+                                                    lg: "divider",
+                                                },
+                                            },
                                         }}
                                     >
-                                        {questions.map(({ section, question }) => (
+                                        {questions.map(({ question }) => (
                                             <Box key={question.id}>
-                                                <Typography variant="caption" color="text.secondary">
-                                                    {section.sectionTitle}
-                                                </Typography>
                                                 <Typography variant="body2" sx={{ fontWeight: 600 }}>
                                                     {question.label}
                                                 </Typography>

@@ -65,7 +65,11 @@ function parseQuestion(val: unknown, censusYear: string): FormQuestion {
     const question = object(val);
     const base = {
         id: text(question.id, "question.id"),
-        label: text(question.label, "question.label").replaceAll("${year}", censusYear),
+        label: text(question.label, "question.label").replaceAll(
+            "${year}",
+            question.isPast === true ? String(Number(censusYear) - 1) : censusYear,
+        ),
+        ...(typeof question.isPast === "boolean" ? { isPast: question.isPast } : {}),
         ...(typeof question.required === "boolean" ? { required: question.required } : {}),
         ...(typeof question.helperText === "string" ? { helperText: question.helperText } : {}),
     };

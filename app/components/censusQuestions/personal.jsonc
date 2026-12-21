@@ -6,7 +6,8 @@
         {
             "id": "favMod",
             "type": "inputField",
-            "label": "What was your favourite mod that either released or was updated in ${year}?"
+            "label": "What was your favourite mod that either released or was updated in ${year}?",
+            "isPast": true
         },
         {
             "id": "upcomingMod",
@@ -16,22 +17,26 @@
         {
             "id": "ownMod",
             "type": "inputField",
-            "label": "What are you most looking forward to in your own mods in ${year}?"
+            "label": "What are you most looking forward to in your own mods in ${year}?",
+            "isPast": false
         },
         {
             "id": "pdxNews",
             "type": "inputField",
-            "label": "What Paradox news are you most looking forward to in ${year}?"
+            "label": "What Paradox news are you most looking forward to in ${year}?",
+            "isPast": false
         },
         {
             "id": "favMedia",
             "type": "inputField",
-            "label": "What is your favourite media (books, movies, TV shows) that was released in ${year}?"
+            "label": "What is your favourite media (books, movies, TV shows) that was released in ${year}?",
+            "isPast": true
         },
         {
             "id": "upcomingMedia",
             "type": "inputField",
-            "label": "Are there any pieces of media that you are looking forward to in ${year}?"
+            "label": "Are there any pieces of media that you are looking forward to in ${year}?",
+            "isPast": false
         },
         {
             "id": "programTool",
@@ -72,6 +77,7 @@
             "id": "excited",
             "type": "radio",
             "label": "Are you looking forward to ${year}?",
+            "isPast": false,
             "options": [
                 {
                     "label": "Yes",

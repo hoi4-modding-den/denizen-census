@@ -4,6 +4,7 @@ export type AdminQuestion = {
     id: string;
     type: "inputField" | "multipleChoice" | "radio" | "linearScale" | "dropdown" | "captcha";
     label: string;
+    isPast?: boolean;
     mode?: "single" | "multiple";
     min?: number;
     max?: number;
@@ -141,7 +142,15 @@ export async function getAdminResponses(filters: AdminFilters) {
     const sortable = new Set(["submitted_at", "updated_at", "census_year"]);
     const sort = sortable.has(filters.sort ?? "") ? filters.sort : "submitted_at";
     const order = filters.order === "asc" ? "ASC" : "DESC";
-    const [countResult, overallCountResult] = await Promise.all([
+    const denominatorValues: unknown[] = [];
+    let denominatorWhere = "";
+
+    if (filters.year) {
+        denominatorValues.push(filters.year);
+        denominatorWhere = `WHERE census_year = $1`;
+    }
+
+    const [countResult, denominatorResult] = await Promise.all([
         pool.query(
             `SELECT count(*)::integer AS count
             FROM census_submissions
@@ -150,7 +159,9 @@ export async function getAdminResponses(filters: AdminFilters) {
         ),
         pool.query(
             `SELECT count(*)::integer AS count
-            FROM census_submissions`,
+            FROM census_submissions
+            ${denominatorWhere}`,
+            denominatorValues,
         ),
     ]);
     
@@ -185,6 +196,8 @@ export async function getAdminResponses(filters: AdminFilters) {
             updated_at: string;
         }>,
         total: countResult.rows[0].count as number,
-        overallTotal: overallCountResult.rows[0].count as number,
+        denominatorTotal: filters.year || filters.search?.trim()
+            ? denominatorResult.rows[0].count as number
+            : undefined,
     };
 }

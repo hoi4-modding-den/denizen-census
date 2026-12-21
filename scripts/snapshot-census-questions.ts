@@ -24,6 +24,7 @@ async function main() {
           type: "multipleChoice",
           label: question.label,
           required: question.required,
+          ...(question.isPast !== undefined ? { isPast: question.isPast } : {}),
           mode: question.mode,
           options: question.options,
         };
@@ -35,6 +36,7 @@ async function main() {
           type: "linearScale",
           label: question.label,
           required: question.required,
+          ...(question.isPast !== undefined ? { isPast: question.isPast } : {}),
           min: question.min,
           max: question.max,
         };
@@ -46,6 +48,7 @@ async function main() {
           type: "dropdown",
           label: question.label,
           required: question.required,
+          ...(question.isPast !== undefined ? { isPast: question.isPast } : {}),
           options: question.options,
         };
       }
@@ -55,6 +58,7 @@ async function main() {
           id: question.id,
           type: "captcha",
           label: question.label,
+          ...(question.isPast !== undefined ? { isPast: question.isPast } : {}),
           placeholder: question.placeholder,
         };
       }
@@ -64,6 +68,7 @@ async function main() {
         type: "inputField",
         label: question.label,
         required: question.required,
+        ...(question.isPast !== undefined ? { isPast: question.isPast } : {}),
         inputType: question.inputType,
         placeholder: question.placeholder,
       };

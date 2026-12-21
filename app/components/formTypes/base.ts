@@ -3,6 +3,7 @@ export interface QuestionBase {
   label: string;
   required?: boolean;
   helperText?: string;
+  isPast?: boolean;
 }
 
 export interface ChoiceOption {
