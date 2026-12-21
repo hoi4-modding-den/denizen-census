@@ -13,11 +13,17 @@ import {
     TextField,
     Typography,
 } from "@mui/material";
-import { redirect } from "next/navigation";
 import { isAdmin } from "./access";
 import { loginAdmin, logoutAdmin } from "./actions";
-import { getAdminResponses } from "./data";
-import {Suspense} from "react";
+import {
+  getAdminResponses,
+  getAdminSnapshots,
+  getAdminYears,
+  type AdminQuestion,
+  type AdminSection,
+} from "./data";
+import countries from "@/app/components/censusQuestions/countries.json";
+import { Suspense } from "react";
 
 type SearchParams = {
     error?: string;
@@ -27,6 +33,83 @@ type SearchParams = {
     sort?: string;
     order?: string;
     page?: string;
+}
+
+const countryNames = new Map(
+    Object.values(countries).flatMap((region) =>
+        region.countries.map((country) => [country.code, country.label] as const),
+    ),
+);
+
+function formatAnswer(question: AdminQuestion | undefined, answer: unknown) {
+    if (answer === null || answer === undefined || answer === "") return "No answer";
+
+    const values = Array.isArray(answer) ? answer : [answer];
+    const labels = values.map((value) => {
+        if (typeof value !== "string" && typeof value !== "number") {
+            return JSON.stringify(value);
+        }
+
+        const text = String(value);
+        if (question?.id === "country") return countryNames.get(text) ?? text;
+
+        const option = question?.options?.find((candidate) => candidate.value === text);
+        return option?.label ?? text;
+    });
+
+    return labels.join(", ");
+}
+
+function AnswerDetails({
+    answers,
+    sections,
+}: {
+    answers: Record<string, unknown>;
+    sections: AdminSection[];
+}) {
+    const questions = sections.flatMap((section) =>
+        section.questions
+            .filter((question) => question.type !== "captcha")
+            .map((question) => ({ section, question })),
+    );
+
+    const knownIds = new Set(questions.map(({ question }) => question.id));
+
+    return (
+        <details>
+            <summary>View answers</summary>
+            <Stack spacing={1} sx={{ py: 1, minWidth: 360 }}>
+                {questions.map(({ section, question }) => (
+                    <Stack key={question.id} spacing={0.25}>
+                        <Typography variant="caption" color="text.secondary">
+                            {section.sectionTitle}
+                        </Typography>
+                        <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                            {question.label}
+                        </Typography>
+                        <Typography variant="body2">
+                            {formatAnswer(question, answers[question.id])}
+                        </Typography>
+                    </Stack>
+                ))}
+                {Object.entries(answers).map(([id, answer]) =>
+                    knownIds.has(id) || id === "captcha" ? null : (
+                        <Stack key={id} spacing={0.25}>
+                            <Typography variant="caption" color="text.secondary">
+                                Unmapped answer
+                            </Typography>
+                            <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                                {id}
+                            </Typography>
+                            <Typography variant="body2">
+                                {formatAnswer(undefined, answer)}
+                            </Typography>
+                        </Stack>
+                    ),
+                )}
+            </Stack>
+        </details>
+    );
 }
 
 export default function AdminPage({
@@ -113,6 +196,10 @@ async function AdminContent({
   });
 
   const exportQuery = new URLSearchParams();
+  const [availableYears, snapshots] = await Promise.all([
+    getAdminYears(),
+    getAdminSnapshots([...new Set(data.rows.map((row) => row.census_year))]),
+  ]);
 
   if (year) exportQuery.set("year", String(year));
   if (status) exportQuery.set("status", status);
@@ -151,9 +238,17 @@ async function AdminContent({
               <TextField
                 name="year"
                 label="Year"
-                type="number"
+                select
                 defaultValue={params.year ?? ""}
-              />
+                sx={{ minWidth: 120 }}
+              >
+                <MenuItem value="">All years</MenuItem>
+                {availableYears.map((y) => (
+                    <MenuItem key={y} value={y}>
+                        {y}
+                    </MenuItem>
+                ))}
+              </TextField>
 
               <TextField
                 name="status"
@@ -200,6 +295,15 @@ async function AdminContent({
               >
                 Export CSV
               </Button>
+
+              {year && (
+                <Button
+                  href={`/admin/summary/${year}`}
+                  variant="outlined"
+                >
+                  View summary
+                </Button>
+              )}
             </Stack>
           </form>
         </Paper>
@@ -234,12 +338,10 @@ async function AdminContent({
                       : "Not submitted"}
                   </TableCell>
                   <TableCell sx={{ minWidth: 360 }}>
-                    <details>
-                      <summary>View answers</summary>
-                      <pre style={{ whiteSpace: "pre-wrap" }}>
-                        {JSON.stringify(row.answers, null, 2)}
-                      </pre>
-                    </details>
+                    <AnswerDetails
+                      answers={row.answers}
+                      sections={snapshots.get(row.census_year) ?? []}
+                    />
                   </TableCell>
                 </TableRow>
               ))}

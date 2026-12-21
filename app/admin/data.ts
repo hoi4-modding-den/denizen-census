@@ -1,5 +1,21 @@
 import { pool } from "@/app/db";
 
+export type AdminQuestion = {
+    id: string;
+    type: "inputField" | "multipleChoice" | "radio" | "linearScale" | "dropdown" | "captcha";
+    label: string;
+    mode?: "single" | "multiple";
+    min?: number;
+    max?: number;
+    options?: Array<{ label: string; value: string }>;
+};
+
+export type AdminSection = {
+    sectionId: string;
+    sectionTitle: string;
+    questions: AdminQuestion[];
+};
+
 export type AdminFilters = {
     year?: number;
     status?: "submitted" | "draft";
@@ -8,6 +24,95 @@ export type AdminFilters = {
     order?: "asc" | "desc";
     page: number;
     pageSize: number;
+}
+
+export async function getAdminYears() {
+    const result = await pool.query(
+        `SELECT DISTINCT census_year
+         FROM census_submissions
+         ORDER BY census_year DESC`,
+    );
+    return result.rows.map((row) => Number(row.census_year));
+}
+
+export async function getAdminSnapshot(year: number): Promise<AdminSection[]> {
+    const result = await pool.query(
+        `SELECT questions
+         FROM census_forms
+         WHERE census_year = $1`,
+        [year],
+    );
+
+    if (!result.rows[0]?.questions) return [];
+
+    const snapshot = result.rows[0].questions;
+    if (
+        Array.isArray(snapshot) &&
+        snapshot.every((item) => item && typeof item === "object" && Array.isArray(item.questions))
+    ) {
+        return snapshot as AdminSection[];
+    }
+
+    if (Array.isArray(snapshot)) {
+        return [{
+            sectionId: "census",
+            sectionTitle: `${year} Census`,
+            questions: snapshot as AdminQuestion[],
+        }];
+    }
+
+    return [];
+}
+
+export async function getAdminSnapshots(years: number[]) {
+    if (years.length === 0) return new Map<number, AdminSection[]>();
+
+    const result = await pool.query(
+        `SELECT census_year, questions
+         FROM census_forms
+         WHERE census_year = ANY($1::integer[])`,
+        [years],
+    );
+
+    const snapshots = new Map<number, AdminSection[]>();
+    for (const row of result.rows) {
+        const year = Number(row.census_year);
+        const snapshot = row.questions;
+
+        if (
+            Array.isArray(snapshot) &&
+            snapshot.every((item) => item && typeof item === "object" && Array.isArray(item.questions))
+        ) {
+            snapshots.set(year, snapshot as AdminSection[]);
+        } else if (Array.isArray(snapshot)) {
+            snapshots.set(year, [{
+                sectionId: "census",
+                sectionTitle: `${year} Census`,
+                questions: snapshot as AdminQuestion[],
+            }]);
+        } else {
+            snapshots.set(year, []);
+        }
+    }
+
+    return snapshots;
+}
+
+export async function getAdminSubmittedAnswers(year: number) {
+    const result = await pool.query(
+        `SELECT census_identity, answers, submitted_at
+         FROM census_submissions
+         WHERE census_year = $1
+           AND status = 'submitted'
+         ORDER BY submitted_at DESC NULLS LAST`,
+        [year],
+    );
+
+    return result.rows as Array<{
+        census_identity: string;
+        answers: Record<string, unknown>;
+        submitted_at: string | null;
+    }>;
 }
 
 export async function getAdminResponses(filters: AdminFilters) {
