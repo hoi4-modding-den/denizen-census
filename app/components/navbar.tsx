@@ -1,43 +1,52 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import {
   AppBar,
   Box,
   Button,
   Drawer,
   IconButton,
+  Menu,
+  MenuItem,
   Stack,
   Toolbar,
   Typography,
 } from "@mui/material";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
-import MenuIcon from "@mui/icons-material/Menu";
 import LoginIcon from "@mui/icons-material/Login";
 import LogoutIcon from "@mui/icons-material/Logout";
+import MenuIcon from "@mui/icons-material/Menu";
 import Image from "next/image";
 import Link from "next/link";
-import { useThemeMode } from "../theme/ThemeProvider";
 import { signOut } from "next-auth/react";
+import { useThemeMode } from "../theme/ThemeProvider";
 
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Census", href: "/census" },
-  { label: "Results", href: "/census/results" },
-  { label: "About", href: "/about" },
-];
+type MenuName = "census" | "about" | "account";
 
-const userAuthEnabled = process.env.NEXT_PUBLIC_FEATURE_USER_AUTH === "true";
-
-export default function AppNavbar({authenticated, }: { authenticated: boolean; }) {
+export default function AppNavbar({
+  authenticated,
+}: {
+  authenticated: boolean;
+}) {
   const { mode, toggleTheme } = useThemeMode();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
+  const [openMenu, setOpenMenu] = useState<MenuName | null>(null);
   const nextMode = mode === "dark" ? "light" : "dark";
 
-  const visibleNavLinks = authenticated ?
-    [...navLinks, {label: "My Submissions", href: "/census/history"}, { label: "Settings", href: "/settings" }] :
-    navLinks;
+  const handleMenuOpen =
+    (menu: MenuName) =>
+    (event: MouseEvent<HTMLButtonElement>) => {
+      setMenuAnchor(event.currentTarget);
+      setOpenMenu(menu);
+    };
+
+  const handleMenuClose = () => {
+    setMenuAnchor(null);
+    setOpenMenu(null);
+  };
 
   return (
     <>
@@ -91,17 +100,22 @@ export default function AppNavbar({authenticated, }: { authenticated: boolean; }
                 width={44}
                 height={44}
                 style={{
-                  width: "44px",
-                  height: "44px",
+                  width: 44,
+                  height: 44,
                   objectFit: "contain",
                 }}
                 priority
               />
             </Box>
+
             <Stack spacing={0} sx={{ minWidth: 0 }}>
               <Typography
                 variant="overline"
-                sx={{ color: "secondary.main", lineHeight: 1.2, textTransform: "none" }}
+                sx={{
+                  color: "secondary.main",
+                  lineHeight: 1.2,
+                  textTransform: "none",
+                }}
               >
                 HOI4 Modding Den
               </Typography>
@@ -116,31 +130,33 @@ export default function AppNavbar({authenticated, }: { authenticated: boolean; }
           <Stack
             direction="row"
             spacing={1}
-            sx={{ display: { xs: "none", md: "flex" }, alignItems: "center" }}
+            sx={{
+              display: { xs: "none", md: "flex" },
+              alignItems: "center",
+            }}
           >
-            {visibleNavLinks.map((item) => (
-              <Button
-                key={item.href}
-                component={Link}
-                href={item.href}
-                sx={{
-                  color: "text.secondary",
-                  borderRadius: 0,
-                  px: 1.5,
-                }}
-              >
-                {item.label}
-              </Button>
-            ))}
+            <Button
+              onClick={handleMenuOpen("census")}
+              sx={{ color: "text.secondary", borderRadius: 0 }}
+            >
+              Census
+            </Button>
+
+            <Button
+              onClick={handleMenuOpen("about")}
+              sx={{ color: "text.secondary", borderRadius: 0 }}
+            >
+              About
+            </Button>
+
             {authenticated ? (
-              <IconButton
-                onClick={() => signOut({ callbackUrl: "/" })}
-                aria-label="Sign out"
-                title="Sign out"
+              <Button
+                onClick={handleMenuOpen("account")}
+                sx={{ color: "text.secondary", borderRadius: 0 }}
               >
-                <LogoutIcon />
-              </IconButton>
-            ) : userAuthEnabled ? (
+                Account
+              </Button>
+            ) : (
               <IconButton
                 component={Link}
                 href="/api/auth/signin"
@@ -150,7 +166,8 @@ export default function AppNavbar({authenticated, }: { authenticated: boolean; }
               >
                 <LoginIcon />
               </IconButton>
-            ) : null}
+            )}
+
             <IconButton
               onClick={toggleTheme}
               aria-label={`Switch to ${nextMode} mode`}
@@ -169,13 +186,16 @@ export default function AppNavbar({authenticated, }: { authenticated: boolean; }
             <IconButton
               onClick={toggleTheme}
               aria-label={`Switch to ${nextMode} mode`}
+              title={`Switch to ${nextMode} mode`}
               color="inherit"
             >
               {mode === "dark" ? <LightModeIcon /> : <DarkModeIcon />}
             </IconButton>
+
             <IconButton
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation"
+              title="Open navigation"
               color="inherit"
             >
               <MenuIcon />
@@ -183,6 +203,64 @@ export default function AppNavbar({authenticated, }: { authenticated: boolean; }
           </Stack>
         </Toolbar>
       </AppBar>
+
+      <Menu
+        anchorEl={menuAnchor}
+        open={openMenu === "census"}
+        onClose={handleMenuClose}
+      >
+        <MenuItem component={Link} href="/census" onClick={handleMenuClose}>
+          Start/Continue census
+        </MenuItem>
+        <MenuItem
+          component={Link}
+          href="/census/history"
+          onClick={handleMenuClose}
+        >
+          My submissions
+        </MenuItem>
+      </Menu>
+
+      <Menu
+        anchorEl={menuAnchor}
+        open={openMenu === "about"}
+        onClose={handleMenuClose}
+      >
+        <MenuItem component={Link} href="/about" onClick={handleMenuClose}>
+          About page
+        </MenuItem>
+        <MenuItem component={Link} href="/privacy" onClick={handleMenuClose}>
+          Privacy Policy
+        </MenuItem>
+        <MenuItem
+          component={Link}
+          href="/census/results"
+          onClick={handleMenuClose}
+        >
+          Published Results
+        </MenuItem>
+      </Menu>
+
+      {authenticated && (
+        <Menu
+          anchorEl={menuAnchor}
+          open={openMenu === "account"}
+          onClose={handleMenuClose}
+        >
+          <MenuItem component={Link} href="/settings" onClick={handleMenuClose}>
+            Settings
+          </MenuItem>
+          <MenuItem
+            onClick={() => {
+              handleMenuClose();
+              signOut({ callbackUrl: "/" });
+            }}
+          >
+            <LogoutIcon sx={{ mr: 1 }} />
+            Log out
+          </MenuItem>
+        </Menu>
+      )}
 
       <Drawer
         anchor="right"
@@ -197,42 +275,88 @@ export default function AppNavbar({authenticated, }: { authenticated: boolean; }
         }}
       >
         <Stack spacing={1} sx={{ p: 2 }}>
-          <Typography variant="overline" sx={{ color: "secondary.main", px: 1 }}>
-            NAVIGATION
+          <Typography
+            variant="overline"
+            sx={{ color: "secondary.main", px: 1 }}
+          >
+            Navigation
           </Typography>
-          {visibleNavLinks.map((item) => (
-            <Button
-              key={item.href}
-              component={Link}
-              href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
-              sx={{
-                justifyContent: "flex-start",
-                color: "text.secondary",
-              }}
-            >
-              {item.label}
-            </Button>
-          ))}
+
+          <Typography variant="overline" sx={{ px: 1, mt: 1 }}>
+            Census
+          </Typography>
+          <MenuItem
+            component={Link}
+            href="/census"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Start/Continue census
+          </MenuItem>
+          <MenuItem
+            component={Link}
+            href="/census/history"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            My submissions
+          </MenuItem>
+
+          <Typography variant="overline" sx={{ px: 1, mt: 2 }}>
+            About
+          </Typography>
+          <MenuItem
+            component={Link}
+            href="/about"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            About page
+          </MenuItem>
+          <MenuItem
+            component={Link}
+            href="/privacy"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Privacy Policy
+          </MenuItem>
+          <MenuItem
+            component={Link}
+            href="/census/results"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            Published Results
+          </MenuItem>
+
           {authenticated ? (
-              <IconButton
-                onClick={() => signOut({ callbackUrl: "/" })}
-                aria-label="Sign out"
-                title="Sign out"
-              >
-                <LogoutIcon />
-              </IconButton>
-            ) : userAuthEnabled ? (
-              <IconButton
+            <>
+              <Typography variant="overline" sx={{ px: 1, mt: 2 }}>
+                Account
+              </Typography>
+              <MenuItem
                 component={Link}
-                href="/api/auth/signin"
-                aria-label="Sign in"
-                title="Sign in"
-                color="inherit"
+                href="/settings"
+                onClick={() => setMobileMenuOpen(false)}
               >
-                <LoginIcon />
-              </IconButton>
-            ) : null}
+                Settings
+              </MenuItem>
+              <MenuItem
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  signOut({ callbackUrl: "/" });
+                }}
+              >
+                <LogoutIcon sx={{ mr: 1 }} />
+                Log out
+              </MenuItem>
+            </>
+          ) : (
+            <MenuItem
+              component={Link}
+              href="/api/auth/signin"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              <LoginIcon sx={{ mr: 1 }} />
+              Sign in
+            </MenuItem>
+          )}
         </Stack>
       </Drawer>
     </>

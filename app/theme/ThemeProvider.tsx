@@ -1,45 +1,82 @@
-'use client';
+"use client";
 
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode, } from 'react';
-import { createTheme, ThemeProvider as MuiThemeProvider } from '@mui/material/styles';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
+import {
+  createTheme,
+  ThemeProvider as MuiThemeProvider,
+} from "@mui/material/styles";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
-import { CssBaseline } from '@mui/material';
+import { CssBaseline } from "@mui/material";
 import "@fontsource/roboto/400.css";
 import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
 
-type ThemeMode = 'light' | 'dark';
+type ThemeMode = "light" | "dark";
+
+export type AccessibilitySettings = {
+  largeText: boolean;
+  highContrast: boolean;
+  reduceMotion: boolean;
+};
 
 interface ThemeContextType {
   mode: ThemeMode;
   toggleTheme: () => void;
+  accessibility: AccessibilitySettings;
+  setAccessibility: Dispatch<SetStateAction<AccessibilitySettings>>;
 }
+
+const defaultAccessibility: AccessibilitySettings = {
+  largeText: false,
+  highContrast: false,
+  reduceMotion: false,
+};
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export const useThemeMode = (): ThemeContextType => {
+export function useThemeMode(): ThemeContextType {
   const context = useContext(ThemeContext);
-  // Return default light mode during SSR/prerendering when context is not available
+
   if (!context) {
     return {
-      mode: 'light',
+      mode: "light",
       toggleTheme: () => {},
+      accessibility: defaultAccessibility,
+      setAccessibility: () => {},
     };
   }
-  return context;
-};
 
-function createAppTheme(mode: ThemeMode) {
+  return context;
+}
+
+function createAppTheme(
+  mode: ThemeMode,
+  accessibility: AccessibilitySettings,
+) {
   const dark = mode === "dark";
+  const primaryMain = accessibility.highContrast
+    ? dark ? "#FFFFFF" : "#000000"
+    : dark ? "#A7B49B" : "#385747";
 
   return createTheme({
     palette: {
       mode,
       primary: {
-        main: dark ? "#A7B49B" : "#385747",
+        main: primaryMain,
         light: dark ? "#C3CEB9" : "#587563",
         dark: dark ? "#788A70" : "#263E32",
-        contrastText: dark ? "#17211B" : "#FFFFFF",
+        contrastText: accessibility.highContrast
+          ? dark ? "#000000" : "#FFFFFF"
+          : dark ? "#17211B" : "#FFFFFF",
       },
       secondary: {
         main: dark ? "#D08067" : "#A44D3C",
@@ -51,77 +88,173 @@ function createAppTheme(mode: ThemeMode) {
         main: dark ? "#D0AE68" : "#9B793A",
       },
       background: {
-        default: dark ? "#17211B" : "#EEF1EB",
-        paper: dark ? "#222E26" : "#FFFFFF",
+        default: accessibility.highContrast
+          ? dark ? "#000000" : "#FFFFFF"
+          : dark ? "#17211B" : "#EEF1EB",
+        paper: accessibility.highContrast
+          ? dark ? "#0A0A0A" : "#FFFFFF"
+          : dark ? "#222E26" : "#FFFFFF",
       },
       text: {
-        primary: dark ? "#E8EDE5" : "#202A23",
-        secondary: dark ? "#B7C0B5" : "#59665D",
+        primary: accessibility.highContrast
+          ? dark ? "#FFFFFF" : "#000000"
+          : dark ? "#E8EDE5" : "#202A23",
+        secondary: accessibility.highContrast
+          ? dark ? "#FFFFFF" : "#000000"
+          : dark ? "#B7C0B5" : "#59665D",
       },
-      divider: dark ? "rgba(232, 237, 229, 0.14)" : "rgba(32, 42, 35, 0.14)",
+      divider: dark
+        ? "rgba(232, 237, 229, 0.14)"
+        : "rgba(32, 42, 35, 0.14)",
     },
     typography: {
       fontFamily: '"Roboto", sans-serif',
-      h1: { fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 700 },
-      h2: { fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 700 },
-      h3: { fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 700 },
-      h4: { fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 700 },
-      h5: { fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 700 },
-      h6: { fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 700 },
-      button: { fontWeight: 600, textTransform: "none" },
+      fontSize: accessibility.largeText ? 18 : 16,
+      h1: {
+        fontFamily: 'Georgia, "Times New Roman", serif',
+        fontWeight: 700,
+        fontSize: accessibility.largeText ? "3rem" : "2.5rem",
+      },
+      h2: {
+        fontFamily: 'Georgia, "Times New Roman", serif',
+        fontWeight: 700,
+        fontSize: accessibility.largeText ? "2.25rem" : "2rem",
+      },
+      h3: {
+        fontFamily: 'Georgia, "Times New Roman", serif',
+        fontWeight: 700,
+        fontSize: accessibility.largeText ? "2rem" : "1.75rem",
+      },
+      h4: {
+        fontFamily: 'Georgia, "Times New Roman", serif',
+        fontWeight: 700,
+        fontSize: accessibility.largeText ? "1.75rem" : "1.5rem",
+      },
+      h5: {
+        fontFamily: 'Georgia, "Times New Roman", serif',
+        fontWeight: 700,
+        fontSize: accessibility.largeText ? "1.5rem" : "1.25rem",
+      },
+      h6: {
+        fontFamily: 'Georgia, "Times New Roman", serif',
+        fontWeight: 700,
+        fontSize: accessibility.largeText ? "1.25rem" : "1.125rem",
+      },
+      button: {
+        fontWeight: 600,
+        textTransform: "none",
+      },
     },
-    shape: { borderRadius: 4 },
+    shape: {
+      borderRadius: 4,
+    },
     components: {
       MuiCssBaseline: {
         styleOverrides: {
           body: {
             minHeight: "100vh",
-            backgroundColor: dark ? "#17211B" : "#EEF1EB",
           },
         },
       },
       MuiAppBar: {
         styleOverrides: {
-          root: { backgroundImage: "none" },
+          root: {
+            backgroundImage: "none",
+          },
         },
       },
       MuiButton: {
         styleOverrides: {
-          root: { borderRadius: 4 },
+          root: {
+            borderRadius: 4,
+          },
         },
       },
       MuiPaper: {
         styleOverrides: {
-          root: { backgroundImage: "none" },
+          root: {
+            backgroundImage: "none",
+          },
         },
       },
     },
   });
 }
 
-export default function ThemeProvider({ children }: { children: ReactNode }) {
+export default function ThemeProvider({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const [mode, setMode] = useState<ThemeMode>("dark");
+  const [accessibility, setAccessibility] =
+    useState<AccessibilitySettings>(defaultAccessibility);
 
   useEffect(() => {
     const savedMode = window.localStorage.getItem("themeMode");
+
     if (savedMode === "light" || savedMode === "dark") {
       setMode(savedMode);
     }
 
-    document.documentElement.dataset.theme = savedMode === "light" ? "light" : "dark";
+    const savedAccessibility =
+      window.localStorage.getItem("accessibility");
+
+    if (savedAccessibility) {
+      try {
+        setAccessibility({
+          ...defaultAccessibility,
+          ...JSON.parse(savedAccessibility),
+        });
+      } catch {
+        window.localStorage.removeItem("accessibility");
+      }
+    }
+
+    document.documentElement.dataset.theme =
+      savedMode === "light" ? "light" : "dark";
   }, []);
+
+  useEffect(() => {
+    window.localStorage.setItem(
+      "accessibility",
+      JSON.stringify(accessibility),
+    );
+
+    document.documentElement.dataset.largeText =
+      accessibility.largeText ? "true" : "false";
+    document.documentElement.dataset.highContrast =
+      accessibility.highContrast ? "true" : "false";
+    document.documentElement.dataset.reduceMotion =
+      accessibility.reduceMotion ? "true" : "false";
+  }, [accessibility]);
 
   const toggleTheme = () => {
     setMode((currentMode) => {
-      const nextMode = currentMode === "dark" ? "light" : "dark";
+      const nextMode =
+        currentMode === "dark" ? "light" : "dark";
+
       window.localStorage.setItem("themeMode", nextMode);
-      document.documentElement.dataset.theme = nextMode === "light" ? "light" : "dark";
+      document.documentElement.dataset.theme = nextMode;
+
       return nextMode;
     });
   };
 
-  const theme = useMemo(() => createAppTheme(mode), [mode]);
-  const contextValue = useMemo(() => ({ mode, toggleTheme }), [mode]);
+  const theme = useMemo(
+    () => createAppTheme(mode, accessibility),
+    [mode, accessibility],
+  );
+
+  const contextValue = useMemo(
+    () => ({
+      mode,
+      toggleTheme,
+      accessibility,
+      setAccessibility,
+    }),
+    [mode, accessibility],
+  );
 
   return (
     <ThemeContext.Provider value={contextValue}>

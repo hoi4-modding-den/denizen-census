@@ -8,6 +8,7 @@ import { beginProviderLink, removeProviderLink, resolveLinkConflicts } from "./a
 import { getSettingsView } from "./data";
 import { Suspense } from "react";
 import { connection } from "next/server";
+import AccessibilitySettings from "./accessibilitySettings";
 
 
 export default function SettingsPage() {
@@ -115,6 +116,10 @@ async function SettingsContent() {
                     </Stack>
                 </Paper>
                 )}
+
+                <Paper variant="outlined" sx={{ p: 3 }}>
+                    <AccessibilitySettings />
+                </Paper>
 
                 <Paper variant="outlined" sx={{ p: 3 }}>
                 <Stack spacing={1}>
