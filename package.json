@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "import:census-archives": "node --env-file=.env.local --import tsx scripts/import-census-archive.ts"
+    "import:census-archives": "node --env-file=.env.local --import tsx scripts/import-census-archive.ts",
+    "snapshot:census-questions": "tsx scripts/snapshot-census-questions.ts"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
