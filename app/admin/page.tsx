@@ -107,7 +107,9 @@ async function AdminContent({
     params.sort === "updated_at" ||
     params.sort === "census_year"
       ? params.sort
-      : "submitted_at";
+      : status
+        ? "submitted_at"
+        : "updated_at";
 
   const page = Math.max(Number(params.page ?? 1) || 1, 1);
   const pageSize = 50;
@@ -236,9 +238,7 @@ async function AdminContent({
         </Paper>
 
         <Typography color="text.secondary">
-          {data.denominatorTotal
-            ? `${data.total} ${data.total === 1 ? "response" : "responses"} / ${data.denominatorTotal} ${data.denominatorTotal === 1 ? "response" : "responses"}`
-            : `${data.total} ${data.total === 1 ? "response" : "responses"}`}
+          {data.total} {data.total === 1 ? "response" : "responses"} / {data.overallTotal} {data.overallTotal === 1 ? "response" : "responses"}
         </Typography>
 
         <Paper variant="outlined" sx={{ overflowX: "auto" }}>
