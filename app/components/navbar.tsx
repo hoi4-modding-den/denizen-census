@@ -280,12 +280,6 @@ export default function AppNavbar({
         onClose={() => setMobileMenuOpen(false)}
       >
         <List sx={{ width: { xs: 280, sm: 320 }, py: 2 }}>
-          <Typography
-            variant="overline"
-            sx={{ color: "secondary.main", px: 2 }}
-          >
-            Navigation
-          </Typography>
 
           <Typography variant="overline" sx={{ px: 2, mt: 1 }}>
             Census
