@@ -17,6 +17,7 @@ import { redirect } from "next/navigation";
 import { isAdmin } from "./access";
 import { loginAdmin, logoutAdmin } from "./actions";
 import { getAdminResponses } from "./data";
+import {Suspense} from "react";
 
 type SearchParams = {
     error?: string;
@@ -28,7 +29,23 @@ type SearchParams = {
     page?: string;
 }
 
-export default async function AdminPage({
+export default function AdminPage({
+    searchParams,
+}: { searchParams: Promise<SearchParams> }) {
+    return (
+        <Suspense
+            fallback={
+                <Container maxWidth="md" sx={{ py: 5 }}>
+                    <Typography color="text.secondary">Loading...</Typography>
+                </Container>
+            }
+        >
+            <AdminContent searchParams={searchParams} />
+        </Suspense>
+    );
+}
+
+async function AdminContent({
   searchParams,
 }: {
   searchParams: Promise<SearchParams>;
