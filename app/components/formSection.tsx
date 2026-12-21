@@ -97,7 +97,36 @@ function SearchableDropdown({question, initialValue,}: {question: DropdownQuesti
     )
 }
 
-function renderQuestion(question: FormQuestion, initalAnswers: SavedAnswers = {}) {
+function CaptchaField({question, captchaError,}: {question: CaptchaQuestion, captchaError?: boolean}) {
+    const sitekey = process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY;
+    if (!sitekey) throw new Error("NEXT_PUBLIC_HCAPTCHA_SITE_KEY is not set");
+
+    const [captchaToken, setCaptchaToken] = useState("");
+
+    return (
+        <Stack spacing={1}>
+            <FormLabel>{question.label}</FormLabel>
+            <HCaptcha
+                key={captchaError ? "captcha-error" : "captcha-ready"}
+                sitekey={sitekey}
+                onVerify={(token) => setCaptchaToken(token)}
+                onExpire={() => setCaptchaToken("")}
+                onError={() => setCaptchaToken("")}
+            />
+            <input
+                type="hidden"
+                name="h-captcha-response"
+                value={captchaToken}
+            />
+
+            {question.helperText && (
+                <FormHelperText>{question.helperText}</FormHelperText>
+            )}
+        </Stack>
+    )
+}
+
+function renderQuestion(question: FormQuestion, initalAnswers: SavedAnswers = {}, captchaError = false) {
     switch (question.type) {
     case "inputField":
         const isText = !question.inputType || question.inputType === "text";
@@ -218,18 +247,12 @@ function renderQuestion(question: FormQuestion, initalAnswers: SavedAnswers = {}
         );
 
     case "captcha": {
-        const sitekey = process.env.NEXT_PUBLIC_HCAPTCHA_SITE_KEY;
-        if (!sitekey) throw new Error("NEXT_PUBLIC_HCAPTCHA_SITE_KEY is not set");
-
         return (
-            <Stack spacing={1}>
-                <FormLabel>{question.label}</FormLabel>
-                <HCaptcha sitekey={sitekey} />
-                    {question.helperText && (
-                        <FormHelperText>{question.helperText}</FormHelperText>
-                    )}
-            </Stack>
-        );
+            <CaptchaField
+                question={question}
+                captchaError={captchaError}
+            />
+        )
     }
   }
 }
@@ -237,13 +260,14 @@ function renderQuestion(question: FormQuestion, initalAnswers: SavedAnswers = {}
 type FormSectionProps = {
     questions: FormQuestion[];
     initialAnswers?: SavedAnswers;
+    captchaError?: boolean;
 };
 
-export default function FormSection({ questions, initialAnswers }: FormSectionProps) {
+export default function FormSection({ questions, initialAnswers, captchaError = false }: FormSectionProps) {
     return (
         <Stack component="section" spacing={3} sx={{ width: "100%" }}>
             {questions.map((question) => (
-                <Box key={question.id}>{renderQuestion(question, initialAnswers)}</Box>
+                <Box key={question.id}>{renderQuestion(question, initialAnswers, captchaError)}</Box>
             ))}
         </Stack>
     )

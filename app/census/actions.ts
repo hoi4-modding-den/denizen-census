@@ -81,32 +81,67 @@ async function verifyHCaptcha(token: string): Promise<boolean> {
     return result.success === true;
 }
 
-export async function saveSection(sectionId: string, formData: FormData) {
-    if (!isSectionId(sectionId)) throw new Error(`Invalid sectionId: ${sectionId}`);
+export type SaveSectionState = {
+  error?: string;
+  fieldErrors?: Record<string, string>;
+  captchaError?: boolean;
+}
+
+export async function saveSection(sectionId: string, _previousState: SaveSectionState, formData: FormData,): Promise<SaveSectionState> {
+    if (!isSectionId(sectionId)) return { error: "Invalid section ID" };
 
     const session = await auth();
     const identity = getCensusIdentity(session);
-    if (!identity) redirect("/");
-
-    const section = await loadSection(sectionId);
-
-    const answers = validateSectionAnswers(section, formData);
+    if (!identity) { redirect("/sign-in"); return { error: "Please sign in again." }};
 
     const direction = formData.get("direction");
     if (direction !== "previous" && direction !== "next" && direction !== "submit") {
-        throw new Error("Invalid navigation direction");
+      return { error: "Invalid navigation direction" };
     }
 
     const isFinalSubmit = sectionId === "submission" && direction === "submit";
     if (direction === "submit" && !isFinalSubmit) {
-        throw new Error("Only the final section can submit the census");
+        return { error: "Only the final section can submit the census" };
+    }
+
+    let answers: StoredAnswers;
+
+    try {
+      const section = await loadSection(sectionId);
+      answers = validateSectionAnswers(section, formData);
+    } catch (error) {
+      return {
+        error:
+          error instanceof Error
+            ? error.message
+            : "Please check your answers.",
+      };
     }
 
     if (isFinalSubmit) {
-        const token = String(formData.get("h-captcha-response") ?? "").trim();
-        if (!token || !(await verifyHCaptcha(token))) {
-            throw new Error("Captcha verification failed");
-        }
+      const token = String(formData.get("h-captcha-response") ?? "").trim();
+      
+      if (!token) {
+        return {
+          captchaError: true,
+          error: "Please complete the CAPTCHA challenge.",
+        };
+      }
+
+      let captchaValid = false;
+
+      try {
+        captchaValid = await verifyHCaptcha(token);
+      } catch {
+        captchaValid = false;
+      }
+
+      if (!captchaValid) {
+        return {
+          captchaError: true,
+          error: "CAPTCHA verification failed. Please try again.",
+        };
+      }
     }
 
     const year = Number(process.env.CENSUS_YEAR);
@@ -126,12 +161,13 @@ export async function saveSection(sectionId: string, formData: FormData) {
         RETURNING status`,
     [identity, year, JSON.stringify(answers), isFinalSubmit ? "submitted" : "draft"],);
 
-    if (result.rowCount === 0) redirect("/census/history?notice=already-submitted");
-    if (isFinalSubmit) redirect("/census/thank-you");
+    if (result.rowCount === 0) { redirect("/census/history?notice=already-submitted"); return {} };
+    if (isFinalSubmit) { redirect("/census/thank-you"); return {} };
 
     const index = sectionIds.indexOf(sectionId);
     const targetIndex = direction === "next" ? index + 1 : index - 1;
     redirect(`/census/${sectionIds[targetIndex] ?? sectionId}`);
+    return {};
 }
 
 export async function modifySubmission(year: number) {

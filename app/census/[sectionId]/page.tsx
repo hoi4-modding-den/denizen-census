@@ -1,14 +1,9 @@
-import { auth, getCensusIdentity } from "@/auth";
-import { Box, Button, Container, IconButton, Stack, Typography } from "@mui/material";
+import { Box, Container, Stack, Typography } from "@mui/material";
 import { notFound, redirect } from "next/navigation";
-import FormSection from "@/app/components/formSection";
 import { isSectionId, loadSection, sectionIds } from "../sections";
 import { pool } from "@/app/db";
-import { saveSection } from "../actions";
 import { connection } from "next/server";
-
-import ArrowBackIos from '@mui/icons-material/ArrowBackIos';
-import ArrowForwardIos from '@mui/icons-material/ArrowForwardIos';
+import CensusSectionForm from "@/app/census/CensusSectionForm";
 
 export default async function CensusSectionPage({
   params,
@@ -45,56 +40,33 @@ export default async function CensusSectionPage({
 
     return (
         <Container component="main" maxWidth="md" sx={{ py: 5 }}>
-        <Stack spacing={3}>
+            <Stack spacing={3}>
             <Box component="header" sx={{ mb: 3 }}>
                 <Typography variant="overline">
-                    Step {index + 1} of {sectionIds.length}
+                Step {index + 1} of {sectionIds.length}
                 </Typography>
-                <Typography component="h1" variant="h4">{section.sectionTitle}</Typography>
+
+                <Typography component="h1" variant="h4">
+                {section.sectionTitle}
+                </Typography>
+
                 {section.sectionDescription && (
-                    <Typography color="text.secondary" sx={{ whiteSpace: "pre-line", mt: 1 }}>
+                <Typography
+                    color="text.secondary"
+                    sx={{ whiteSpace: "pre-line", mt: 1 }}
+                >
                     {section.sectionDescription}
-                    </Typography>
+                </Typography>
                 )}
             </Box>
 
-            <form action={saveSection.bind(null, sectionId)}>
-                <FormSection
-                    key={`${sectionId}:${JSON.stringify(draft?.answers ?? {})}`}
-                    questions={section.questions}
-                    initialAnswers={draft?.answers ?? {}}
-                />
-
-                <Stack direction="row" sx={{ justifyContent: "space-between", mt: 3 }}>
-                    {previous ? (
-                        <IconButton
-                            aria-label="Return to previous section"
-                            size="small"
-                            type="submit"
-                            name="direction"
-                            value="previous"
-                        >
-                            <ArrowBackIos fontSize="inherit" />
-                        </IconButton>
-                    ) : <span />}
-
-                    {next ? (
-                        <IconButton
-                            aria-label="Proceed to next section"
-                            size="small"
-                            type="submit"
-                            name="direction"
-                            value="next"
-                        >
-                            <ArrowForwardIos fontSize="inherit" />
-                        </IconButton>
-                    ) : (
-                    <Button type="submit" name="direction" value="submit" variant="contained">
-                        Submit census
-                    </Button>
-                    )}
-                </Stack>
-                </form>
+            <CensusSectionForm
+                sectionId={sectionId}
+                questions={section.questions}
+                initialAnswers={draft?.answers ?? {}}
+                previous={previous}
+                next={next}
+            />
             </Stack>
         </Container>
     );
