@@ -7,17 +7,26 @@ import {
   Button,
   Drawer,
   IconButton,
+  List,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
   Menu,
   MenuItem,
   Stack,
   Toolbar,
   Typography,
 } from "@mui/material";
+
+// Icons
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 import LoginIcon from "@mui/icons-material/Login";
 import LogoutIcon from "@mui/icons-material/Logout";
 import MenuIcon from "@mui/icons-material/Menu";
+import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
+
+// Components
 import Image from "next/image";
 import Link from "next/link";
 import { signOut } from "next-auth/react";
@@ -140,6 +149,7 @@ export default function AppNavbar({
               sx={{ color: "text.secondary", borderRadius: 0 }}
             >
               Census
+              <ArrowDropDownIcon />
             </Button>
 
             <Button
@@ -147,6 +157,7 @@ export default function AppNavbar({
               sx={{ color: "text.secondary", borderRadius: 0 }}
             >
               About
+              <ArrowDropDownIcon />
             </Button>
 
             {authenticated ? (
@@ -155,6 +166,7 @@ export default function AppNavbar({
                 sx={{ color: "text.secondary", borderRadius: 0 }}
               >
                 Account
+                <ArrowDropDownIcon />
               </Button>
             ) : (
               <IconButton
@@ -210,14 +222,14 @@ export default function AppNavbar({
         onClose={handleMenuClose}
       >
         <MenuItem component={Link} href="/census" onClick={handleMenuClose}>
-          Start/Continue census
+          Start/Continue Census
         </MenuItem>
         <MenuItem
           component={Link}
           href="/census/history"
           onClick={handleMenuClose}
         >
-          My submissions
+          My Submissions
         </MenuItem>
       </Menu>
 
@@ -227,7 +239,7 @@ export default function AppNavbar({
         onClose={handleMenuClose}
       >
         <MenuItem component={Link} href="/about" onClick={handleMenuClose}>
-          About page
+          About
         </MenuItem>
         <MenuItem component={Link} href="/privacy" onClick={handleMenuClose}>
           Privacy Policy
@@ -257,7 +269,7 @@ export default function AppNavbar({
             }}
           >
             <LogoutIcon sx={{ mr: 1 }} />
-            Log out
+            Log Out
           </MenuItem>
         </Menu>
       )}
@@ -266,98 +278,102 @@ export default function AppNavbar({
         anchor="right"
         open={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
-        sx={{
-          "& .MuiDrawer-paper": {
-            width: { xs: 280, sm: 320 },
-            bgcolor: "background.paper",
-            color: "text.primary",
-          },
-        }}
       >
-        <Stack spacing={1} sx={{ p: 2 }}>
+        <List sx={{ width: { xs: 280, sm: 320 }, py: 2 }}>
           <Typography
             variant="overline"
-            sx={{ color: "secondary.main", px: 1 }}
+            sx={{ color: "secondary.main", px: 2 }}
           >
             Navigation
           </Typography>
 
-          <Typography variant="overline" sx={{ px: 1, mt: 1 }}>
+          <Typography variant="overline" sx={{ px: 2, mt: 1 }}>
             Census
           </Typography>
-          <MenuItem
+
+          <ListItemButton
             component={Link}
             href="/census"
             onClick={() => setMobileMenuOpen(false)}
           >
-            Start/Continue census
-          </MenuItem>
-          <MenuItem
+            <ListItemText primary="Start/Continue Census" />
+          </ListItemButton>
+
+          <ListItemButton
             component={Link}
             href="/census/history"
             onClick={() => setMobileMenuOpen(false)}
           >
-            My submissions
-          </MenuItem>
+            <ListItemText primary="My Submissions" />
+          </ListItemButton>
 
-          <Typography variant="overline" sx={{ px: 1, mt: 2 }}>
+          <Typography variant="overline" sx={{ px: 2, mt: 2 }}>
             About
           </Typography>
-          <MenuItem
+
+          <ListItemButton
             component={Link}
             href="/about"
             onClick={() => setMobileMenuOpen(false)}
           >
-            About page
-          </MenuItem>
-          <MenuItem
+            <ListItemText primary="About" />
+          </ListItemButton>
+
+          <ListItemButton
             component={Link}
             href="/privacy"
             onClick={() => setMobileMenuOpen(false)}
           >
-            Privacy Policy
-          </MenuItem>
-          <MenuItem
+            <ListItemText primary="Privacy Policy" />
+          </ListItemButton>
+
+          <ListItemButton
             component={Link}
             href="/census/results"
             onClick={() => setMobileMenuOpen(false)}
           >
-            Published Results
-          </MenuItem>
+            <ListItemText primary="Published Results" />
+          </ListItemButton>
 
           {authenticated ? (
             <>
-              <Typography variant="overline" sx={{ px: 1, mt: 2 }}>
+              <Typography variant="overline" sx={{ px: 2, mt: 2 }}>
                 Account
               </Typography>
-              <MenuItem
+
+              <ListItemButton
                 component={Link}
                 href="/settings"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Settings
-              </MenuItem>
-              <MenuItem
+                <ListItemText primary="Settings" />
+              </ListItemButton>
+
+              <ListItemButton
                 onClick={() => {
                   setMobileMenuOpen(false);
                   signOut({ callbackUrl: "/" });
                 }}
               >
-                <LogoutIcon sx={{ mr: 1 }} />
-                Log out
-              </MenuItem>
+                <ListItemIcon sx={{ minWidth: 40 }}>
+                  <LogoutIcon />
+                </ListItemIcon>
+                <ListItemText primary="Log out" />
+              </ListItemButton>
             </>
           ) : (
-            <MenuItem
+            <ListItemButton
               component={Link}
               href="/api/auth/signin"
               onClick={() => setMobileMenuOpen(false)}
             >
-              <LoginIcon sx={{ mr: 1 }} />
-              Sign in
-            </MenuItem>
+              <ListItemIcon sx={{ minWidth: 40 }}>
+                <LoginIcon />
+              </ListItemIcon>
+              <ListItemText primary="Sign in" />
+            </ListItemButton>
           )}
-        </Stack>
+        </List>
       </Drawer>
     </>
   );
