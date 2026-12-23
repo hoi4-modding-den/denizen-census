@@ -79,6 +79,16 @@ export default function AppNavbar({
     const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
     const [openMenu, setOpenMenu] = useState<MenuName | null>(null);
     const nextMode = mode === "dark" ? "light" : "dark";
+    const [themeAnimating, setThemeAnimating] = useState(false);
+
+    const handleThemeToggle = () => {
+        setThemeAnimating(true);
+        toggleTheme();
+
+        window.setTimeout(() => {
+            setThemeAnimating(false);
+        }, 500);
+    };
 
     const handleMenuOpen =
         (menu: MenuName) =>
@@ -216,7 +226,7 @@ export default function AppNavbar({
                         )}
 
                         <IconButton
-                            onClick={toggleTheme}
+                            onClick={handleThemeToggle}
                             aria-label={`Switch to ${nextMode} mode`}
                             title={`Switch to ${nextMode} mode`}
                             color="inherit"
@@ -225,16 +235,9 @@ export default function AppNavbar({
                                 width: 40,
                                 height: 40,
 
-                                "& .theme-current": {
-                                    transition: "clip-path 220ms ease-out",
-                                },
-
-                                "&:hover .theme-current": {
-                                    clipPath: "polygon(0 0, 0 100%, 100% 100%)",
-                                },
-
-                                "& .theme-preview": {
+                               "& .theme-preview": {
                                     opacity: 0,
+                                    zIndex: 1,
                                     transform: "translate(3px, -3px) scale(0.68)",
                                     transformOrigin: "top right",
                                     transition: "opacity 220ms ease-out, transform 220ms ease-out",
@@ -242,7 +245,15 @@ export default function AppNavbar({
 
                                 "&:hover .theme-preview": {
                                     opacity: 1,
-                                    transform: "translate(3px, -3px) scale(0.68)",
+                                    zIndex: 3,
+                                },
+
+                                "&:hover .theme-current": {
+                                    clipPath: "polygon(0 0, 0 100%, 100% 100%)",
+                                },
+
+                                "&:not(:hover) .theme-current": {
+                                    clipPath: "none",
                                 },
 
                                 "@media (prefers-reduced-motion: reduce)": {
@@ -252,6 +263,7 @@ export default function AppNavbar({
                                     },
                                 },
                             }}
+                            className = {themeAnimating ? "theme-animating" : undefined}
                         >
                             <Box
                                 sx={{
@@ -269,7 +281,10 @@ export default function AppNavbar({
                                         m: "auto",
                                         zIndex: mode === "dark" ? 1 : 2,
                                         opacity: mode === "dark" ? 0 : 1,
-                                        animation: `${mode === "dark" ? conceal : reveal} 0.5s ease-in-out`,
+                                        animation:
+                                            mode === "light" && themeAnimating
+                                                ? `${reveal} 500ms ease-in-out forwards`
+                                                : "none",
                                         pointerEvents: "none",
                                     }}
                                 />
@@ -283,7 +298,10 @@ export default function AppNavbar({
                                         m: "auto",
                                         zIndex: mode === "dark" ? 2 : 1,
                                         opacity: mode === "dark" ? 1 : 0,
-                                        animation: `${mode === "dark" ? reveal : conceal} 0.5s ease-in-out`,
+                                        animation:
+                                            mode === "dark" && themeAnimating
+                                                ? `${reveal} 500ms ease-in-out forwards`
+                                                : "none",
                                         pointerEvents: "none",
                                     }}
                                 />
@@ -297,7 +315,7 @@ export default function AppNavbar({
                         sx={{ display: { xs: "flex", md: "none" } }}
                     >
                         <IconButton
-                            onClick={toggleTheme}
+                            onClick={handleThemeToggle}
                             aria-label={`Switch to ${nextMode} mode`}
                             title={`Switch to ${nextMode} mode`}
                             color="inherit"
