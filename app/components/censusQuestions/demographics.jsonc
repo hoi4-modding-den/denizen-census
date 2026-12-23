@@ -1,6 +1,7 @@
 {
     "sectionId": "demographics",
     "sectionTitle": "Demographics",
+    "sectionDescription": "This section is about your demographical information. \n\nThis information is used to help us understand the makeup of our community, and to help us improve our community.",
     "questions": [
         {
             "id": "gender",

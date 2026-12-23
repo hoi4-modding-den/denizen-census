@@ -238,7 +238,7 @@ async function AdminContent({
         </Paper>
 
         <Typography color="text.secondary">
-          {data.total} {data.total === 1 ? "response" : "responses"} / {data.overallTotal} {data.overallTotal === 1 ? "response" : "responses"}
+          {data.total} {data.total === 1 ? "response" : "responses"} / {data.denominatorTotal} {data.denominatorTotal === 1 ? "response" : "responses"}
         </Typography>
 
         <Paper variant="outlined" sx={{ overflowX: "auto" }}>

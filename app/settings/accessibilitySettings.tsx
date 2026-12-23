@@ -5,61 +5,74 @@ import {
   FormControlLabel,
   Stack,
   Switch,
+  Snackbar,
   Typography,
 } from "@mui/material";
 import { useThemeMode } from "@/app/theme/ThemeProvider";
 
 export default function AccessibilitySettings() {
   const { accessibility, setAccessibility } = useThemeMode();
+  const [snackbarMessage, setSnackbarMessage] = useState("");
+  const [snackbarOpen, setSnackbarOpen] = useState(false);
 
-  const toggle = (key: keyof typeof accessibility) => {
+  const toggle = (key: keyof typeof accessibility, enabled: boolean, label: string,) => {
     setAccessibility((current) => ({
       ...current,
       [key]: !current[key],
     }));
+    setSnackbarMessage(`${label} ${enabled ? "enabled" : "disabled"}`);
+    setSnackbarOpen(true);
   };
 
   return (
-    <Stack spacing={2}>
-      <Typography component="h2" variant="h5">
-        Accessibility
-      </Typography>
+    <>
+      <Stack spacing={2}>
+        <Typography component="h2" variant="h5">
+          Accessibility
+        </Typography>
 
-      <FormControlLabel
-        control={
-          <Switch
-            checked={accessibility.largeText}
-            onChange={() => toggle("largeText")}
-          />
-        }
-        label="Large text"
+        <FormControlLabel
+          control={
+            <Switch
+              checked={accessibility.largeText}
+              onChange={() => toggle("largeText"), event.target.checked, "Large text")}
+            />
+          }
+          label="Large text"
+        />
+
+        <FormControlLabel
+          control={
+            <Switch
+              checked={accessibility.highContrast}
+              onChange={() => toggle("highContrast", event.target.checked, "High contrast")}
+            />
+          }
+          label="High contrast"
+        />
+
+        <FormControlLabel
+          control={
+            <Switch
+              checked={accessibility.reduceMotion}
+              onChange={() => toggle("reduceMotion", event.target.checked, "Reduced motion")}
+            />
+          }
+          label="Reduce motion"
+        />
+
+        <Typography variant="body2" color="text.secondary">
+          Preferences are stored on this device.
+        </Typography>
+
+        <Divider />
+      </Stack>
+      <Snackbar
+        anchorOrigin={{ vertical: "bottom", horizontal: "left"}}
+        open={snackbarOpen}
+        autoHideDuration={6000}
+        onClose={() => setSnackbarOpen(false)}
       />
-
-      <FormControlLabel
-        control={
-          <Switch
-            checked={accessibility.highContrast}
-            onChange={() => toggle("highContrast")}
-          />
-        }
-        label="High contrast"
-      />
-
-      <FormControlLabel
-        control={
-          <Switch
-            checked={accessibility.reduceMotion}
-            onChange={() => toggle("reduceMotion")}
-          />
-        }
-        label="Reduce motion"
-      />
-
-      <Typography variant="body2" color="text.secondary">
-        Preferences are stored on this device.
-      </Typography>
-
-      <Divider />
-    </Stack>
+    </>
   );
 }

@@ -1,7 +1,7 @@
 {
     "sectionId": "personal",
     "sectionTitle": "Personal Information",
-    "sectionDescription": "This section collects personal information about you.",
+    "sectionDescription": "This section is about your personal preferences and experiences.",
     "questions": [
         {
             "id": "favMod",

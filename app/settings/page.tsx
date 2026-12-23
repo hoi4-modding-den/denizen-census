@@ -1,8 +1,15 @@
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import {
-  Alert, Button, Container, FormControlLabel, Paper, Radio,
-  RadioGroup, Stack, Typography,
+  Alert, 
+  Button, 
+  Container, 
+  FormControlLabel, 
+  Paper, 
+  Radio,
+  RadioGroup,
+  Stack, 
+  Typography,
 } from "@mui/material";
 import { beginProviderLink, removeProviderLink, resolveLinkConflicts } from "./actions";
 import { getSettingsView } from "./data";

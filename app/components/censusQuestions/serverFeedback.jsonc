@@ -1,20 +1,23 @@
 {
     "sectionId": "serverFeedback",
     "sectionTitle": "Server Feedback",
+    "sectionDescription": "This section is about your opinions on the HOI4 Modding Den subreddit and discord server. \n\nYour feedback will help us improve our community, and make it a better place for everyone.",
     "questions": [
         {
             "id": "discord",
             "type": "linearScale",
             "label": "What is your opinion of the HOI4 Modding Den discord?",
             "min": 1,
-            "max": 10
+            "max": 10,
+            "required": true
         },
         {
             "id": "subreddit",
             "type": "linearScale",
             "label": "What is your opinion of the r/hoi4modding subreddit?",
             "min": 1,
-            "max": 10
+            "max": 10,
+            "required": true
         },
         {
             "id": "favouritePart",

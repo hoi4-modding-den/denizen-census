@@ -56,36 +56,53 @@ function MarkdownContent({ id, text }: { id: string; text: string }) {
 }
 
 function SearchableDropdown({question, initialValue,}: {question: DropdownQuestion, initialValue?: string}) {
-    const [selected, setSelected ] = useState(
-        question.options.find((option) => option.value === initialValue) ?? null,
-    );
+    const initialOption = question.options.find((option) => option.value === initialValue) ?? null;
+    const [selected, setSelected ] = useState<ChoiceOption | null>(initialOption);
+    const [inputValue, setInputValue] = useState<string>(initialOption?.label ?? "");
     const isCountry = question.id === "country";
+    const labelId = `${question.id}-label`;
 
     return (
-        <>
+        <Stack spacing={1}>
+            <FormLabel id={labelId}>{question.label}</FormLabel>
             <Autocomplete<ChoiceOption>
                 fullWidth
                 options={question.options}
                 value={selected}
-                onChange={(_, option) => setSelected(option)}
+                inputValue={inputValue}
+                onChange={(_, option) => {
+                    setSelected(option);
+                    setInputValue(option?.label ?? "");
+                }}
+                onInputChange={(_, value, reason) => {
+                    if (reason === "input" || reason === "clear") {
+                        setInputValue(value);
+                    }
+                }}
                 getOptionLabel={(option) => option.label}
                 isOptionEqualToValue={(option, value) => option.value === value.value}
                 groupBy={isCountry ? (option) => option.group ?? "" : undefined}
                 filterOptions={(options, { inputValue }) => {
-                const query = inputValue.trim().toLocaleLowerCase();
-                return options.filter((option) =>
-                    `${option.label} ${option.group ?? ""}`
-                    .toLocaleLowerCase()
-                    .includes(query),
-                );
+                    const query = inputValue.trim().toLocaleLowerCase();
+                    return options.filter((option) =>
+                        `${option.label} ${option.group ?? ""}`
+                        .toLocaleLowerCase()
+                        .includes(query),
+                    );
                 }}
                 renderInput={(params) => (
-                <TextField
-                    {...params}
-                    label={question.label}
-                    required={question.required}
-                    helperText={question.helperText}
-                />
+                    <TextField
+                        {...params}
+                        helperText={question.helperText}
+                        required={question.required}
+                        slotProps={{
+                        ...params.slotProps,
+                        htmlInput: {
+                            ...params.slotProps.htmlInput,
+                            "aria-labelledby": labelId,
+                        },
+                        }}
+                    />
                 )}
             />
             <input
@@ -93,7 +110,7 @@ function SearchableDropdown({question, initialValue,}: {question: DropdownQuesti
                 name={question.id}
                 value={selected?.value ?? ""}
             />
-            </>
+        </Stack>
     )
 }
 
@@ -126,7 +143,9 @@ function CaptchaField({question, captchaError,}: {question: CaptchaQuestion, cap
     )
 }
 
-function renderQuestion(question: FormQuestion, initalAnswers: SavedAnswers = {}, captchaError = false) {
+function renderQuestion(question: FormQuestion, initalAnswers: SavedAnswers = {}, captchaError = false, skipCaptcha = false) {
+    const indentLevel = 3
+    
     switch (question.type) {
     case "inputField":
         const isText = !question.inputType || question.inputType === "text";
@@ -160,12 +179,14 @@ function renderQuestion(question: FormQuestion, initalAnswers: SavedAnswers = {}
           <FormLabel component="legend">{question.label}</FormLabel>
           {question.mode === "single" ? (
             <RadioGroup
+                key={`${question.id}:${JSON.stringify(initalAnswers[question.id] ?? null)}`}
                 name={question.id}
                 defaultValue={
                     typeof initalAnswers[question.id] === "string"
                     ? initalAnswers[question.id]
                     : undefined
                 }
+                sx={{ pl: indentLevel }}
             >
                 {question.options.map((option) => (
                     <FormControlLabel
@@ -177,7 +198,7 @@ function renderQuestion(question: FormQuestion, initalAnswers: SavedAnswers = {}
                 ))}
                 </RadioGroup>
           ) : (
-            <Stack>
+            <Stack sx={{pl: indentLevel}}>
               {question.options.map((option) => (
                 <FormControlLabel
                   key={option.value}
@@ -200,6 +221,7 @@ function renderQuestion(question: FormQuestion, initalAnswers: SavedAnswers = {}
         <FormControl component="fieldset" required={question.required} fullWidth>
             <FormLabel component="legend">{question.label}</FormLabel>
             <RadioGroup
+                key={`${question.id}:${JSON.stringify(initalAnswers[question.id] ?? null)}`}
                 row
                 name={question.id}
                 aria-label={question.label}
@@ -247,6 +269,7 @@ function renderQuestion(question: FormQuestion, initalAnswers: SavedAnswers = {}
         );
 
     case "captcha": {
+        if (skipCaptcha) return null;
         return (
             <CaptchaField
                 question={question}
@@ -261,14 +284,28 @@ type FormSectionProps = {
     questions: FormQuestion[];
     initialAnswers?: SavedAnswers;
     captchaError?: boolean;
+    skipCaptcha?: boolean;
 };
 
-export default function FormSection({ questions, initialAnswers, captchaError = false }: FormSectionProps) {
+export default function FormSection({ questions, initialAnswers, captchaError = false, skipCaptcha = false }: FormSectionProps) {
     return (
         <Stack component="section" spacing={3} sx={{ width: "100%" }}>
-            {questions.map((question) => (
-                <Box key={question.id}>{renderQuestion(question, initialAnswers, captchaError)}</Box>
-            ))}
+            {questions.map((question, index) => {
+                const numberedQuestion = {
+                    ...question,
+                    label: `${index + 1}. ${question.label}`,
+                };
+                
+                return (
+                    <Box 
+                        key={question.id}
+                    >
+                        {
+                            renderQuestion(numberedQuestion, initialAnswers, captchaError, skipCaptcha)
+                        }
+                    </Box>
+                );
+            })}
         </Stack>
     )
 }

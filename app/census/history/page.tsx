@@ -118,7 +118,12 @@ async function HistoryContent() {
                     : "Results not published yet"}
                 </Typography>
               )}
+            </Stack>
 
+            <Stack
+              direction={{ xs: "column", sm: "row" }}
+              spacing={1}
+            >
               {row.editable && (
                 <>
                   <form

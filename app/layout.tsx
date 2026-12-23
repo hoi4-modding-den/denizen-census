@@ -6,7 +6,7 @@ import "./globals.css";
 import { Box } from "@mui/material";
 import AppNavbar from "./components/navbar";
 import Footer from "./components/footer";
-import { auth } from "@/auth";
+import { isLocalDevRequest } from "./devMode";
 
 export const metadata: Metadata = {
   title: "Den Census",
@@ -15,6 +15,10 @@ export const metadata: Metadata = {
 
 async function AuthenticatedNavbar() {
   await connection();
+  const localMode = await isLocalDevRequest();
+  if (localMode) return <AppNavbar authenticated={false} localMode />;
+
+  const { auth } = await import("@/auth");
   const session = await auth();
   return <AppNavbar authenticated={!!session?.user} />;
 }

@@ -7,7 +7,7 @@ import { CensusSection, isSectionId, loadSection, sectionIds } from "./sections"
 
 type StoredAnswers = Record<string, string | string[]>;
 
-function validateSectionAnswers(section: CensusSection, formData: FormData,): StoredAnswers {
+function validateSectionAnswers(section: CensusSection, formData: FormData, enforceRequired = true): StoredAnswers {
     const answers: StoredAnswers = {};
 
     for (const question of section.questions) {
@@ -15,7 +15,7 @@ function validateSectionAnswers(section: CensusSection, formData: FormData,): St
 
         if (question.type === "captcha") continue;
 
-        if (question.required && values.every((v) => v === "")) {
+        if (enforceRequired &&question.required && values.every((v) => v === "")) {
             throw new Error(`Missing required answer for question ${question.id}`);
         }
 
@@ -24,7 +24,7 @@ function validateSectionAnswers(section: CensusSection, formData: FormData,): St
         switch (question.type) {
             case "inputField":
                 if (question.inputType === "number" && value && !Number.isFinite(Number(value))) {
-                throw new Error(`Invalid number: ${question.label}`);
+                  throw new Error(`Invalid number: ${question.label}`);
                 }
                 answers[question.id] = value;
                 break;
@@ -32,10 +32,10 @@ function validateSectionAnswers(section: CensusSection, formData: FormData,): St
             case "multipleChoice": {
                 const allowed = new Set(question.options.map((option) => option.value));
                 if (values.some((answer) => !allowed.has(answer))) {
-                throw new Error(`Invalid option: ${question.label}`);
+                  throw new Error(`Invalid option: ${question.label}`);
                 }
                 if (question.mode === "single" && values.length > 1) {
-                throw new Error(`Select one option: ${question.label}`);
+                  throw new Error(`Select one option: ${question.label}`);
                 }
                 answers[question.id] = question.mode === "multiple" ? values : value;
                 break;
@@ -43,7 +43,7 @@ function validateSectionAnswers(section: CensusSection, formData: FormData,): St
 
             case "dropdown":
                 if (value && !question.options.some((option) => option.value === value)) {
-                throw new Error(`Invalid option: ${question.label}`);
+                  throw new Error(`Invalid option: ${question.label}`);
                 }
                 answers[question.id] = value;
                 break;
@@ -51,7 +51,7 @@ function validateSectionAnswers(section: CensusSection, formData: FormData,): St
             case "linearScale": {
                 const score = Number(value);
                 if (value && (!Number.isInteger(score) || score < question.min || score > question.max)) {
-                throw new Error(`Invalid scale value: ${question.label}`);
+                  throw new Error(`Invalid scale value: ${question.label}`);
                 }
                 answers[question.id] = value;
                 break;
@@ -87,71 +87,208 @@ export type SaveSectionState = {
   captchaError?: boolean;
 }
 
-export async function saveSection(sectionId: string, _previousState: SaveSectionState, formData: FormData,): Promise<SaveSectionState> {
-    if (!isSectionId(sectionId)) return { error: "Invalid section ID" };
+export async function saveSection(
+    sectionId: string,
+    _previousState: SaveSectionState,
+    formData: FormData,
+): Promise<SaveSectionState> {
+    if (!isSectionId(sectionId)) {
+        return { error: "Invalid section ID" };
+    }
 
     const session = await auth();
     const identity = getCensusIdentity(session);
-    if (!identity) { redirect("/sign-in"); return { error: "Please sign in again." }};
 
-    const direction = formData.get("direction");
-    if (direction !== "previous" && direction !== "next" && direction !== "submit") {
-      return { error: "Invalid navigation direction" };
+    if (!identity) {
+        redirect("/sign-in");
+        return { error: "Please sign in again." };
     }
 
-    const isFinalSubmit = sectionId === "submission" && direction === "submit";
+    const rawDirection = String(formData.get("direction") ?? "");
+    const isJump = rawDirection.startsWith("jump:");
+    const jumpTarget = isJump
+        ? rawDirection.slice("jump:".length)
+        : undefined;
+    const direction = isJump ? "jump" : rawDirection;
+
+    if (
+        (!isJump &&
+            direction !== "previous" &&
+            direction !== "next" &&
+            direction !== "submit") ||
+        (isJump &&
+            (!jumpTarget || !isSectionId(jumpTarget)))
+    ) {
+        return { error: "Invalid navigation direction" };
+    }
+
+    const year = Number(process.env.CENSUS_YEAR);
+
+    if (!Number.isInteger(year)) {
+        throw new Error("CENSUS_YEAR is not set or invalid");
+    }
+
+    const activeYear = await pool.query(
+        `SELECT EXISTS (
+            SELECT 1
+            FROM census_forms
+            WHERE census_year = $1
+                AND closes_at > now()
+        ) AS open`,
+        [year],
+    );
+
+    if (!activeYear.rows[0]?.open) {
+        return { error: "The census submission period is closed." };
+    }
+
+    const existing = await pool.query(
+        `SELECT answers, status
+        FROM census_submissions
+        WHERE census_identity = $1
+            AND census_year = $2`,
+        [identity, year],
+    );
+
+    if (existing.rows[0]?.status === "submitted") {
+        redirect("/census/history");
+        return {};
+    }
+
+    const sectionIndex = sectionIds.indexOf(sectionId);
+    let jumpTargetIndex = -1;
+
+    if (isJump && jumpTarget) {
+        jumpTargetIndex = sectionIds.indexOf(jumpTarget);
+
+        if (jumpTargetIndex >= sectionIndex) {
+            return { error: "You can only jump back to previous sections." };
+        }
+    }
+
+    const isFinalSubmit =
+        sectionId === "submission" &&
+        direction === "submit";
+
     if (direction === "submit" && !isFinalSubmit) {
         return { error: "Only the final section can submit the census" };
     }
 
+    // Back and backward jumps save partial answers; Next and Submit are strict.
+    const shouldValidateRequired =
+        direction === "next" ||
+        direction === "submit";
+
     let answers: StoredAnswers;
 
     try {
-      const section = await loadSection(sectionId);
-      answers = validateSectionAnswers(section, formData);
+        const section = await loadSection(sectionId);
+        answers = validateSectionAnswers(
+            section,
+            formData,
+            shouldValidateRequired,
+        );
     } catch (error) {
-      return {
-        error:
-          error instanceof Error
-            ? error.message
-            : "Please check your answers.",
-      };
+        return {
+            error:
+                error instanceof Error
+                    ? error.message
+                    : "Please check your answers.",
+        };
+    }
+
+    const existingAnswers =
+        existing.rows[0]?.answers &&
+        typeof existing.rows[0].answers === "object"
+            ? existing.rows[0].answers as StoredAnswers
+            : {};
+
+    const mergedAnswers = { ...existingAnswers, ...answers };
+
+    if (isJump && jumpTarget) {
+        try {
+            const target = await loadSection(jumpTarget);
+
+            for (const question of target.questions) {
+                if (!question.required) continue;
+
+                const answer = mergedAnswers[question.id];
+
+                const complete = Array.isArray(answer)
+                    ? answer.some((value) => value.trim() !== "")
+                    : typeof answer === "string" && answer.trim() !== "";
+
+                if (!complete) {
+                    return {
+                        error: `Required answer missing: ${question.label}`,
+                    };
+                }
+            }
+        } catch (error) {
+            return {
+                error:
+                    error instanceof Error
+                        ? error.message
+                        : "Invalid jump target.",
+            };
+        }
     }
 
     if (isFinalSubmit) {
-      const token = String(formData.get("h-captcha-response") ?? "").trim();
-      
-      if (!token) {
-        return {
-          captchaError: true,
-          error: "Please complete the CAPTCHA challenge.",
-        };
-      }
+        try {
+            for (const id of sectionIds) {
+                const section = await loadSection(id);
 
-      let captchaValid = false;
+                for (const question of section.questions) {
+                    if (!question.required) continue;
 
-      try {
-        captchaValid = await verifyHCaptcha(token);
-      } catch {
-        captchaValid = false;
-      }
+                    const answer = mergedAnswers[question.id];
 
-      if (!captchaValid) {
-        return {
-          captchaError: true,
-          error: "CAPTCHA verification failed. Please try again.",
-        };
-      }
+                    const complete = Array.isArray(answer)
+                        ? answer.some((value) => value.trim() !== "")
+                        : typeof answer === "string" &&
+                            answer.trim() !== "";
+
+                    if (!complete) {
+                        return {
+                            error: `Required answer missing: ${question.label}`,
+                        };
+                    }
+                }
+            }
+        } catch (error) {
+            return {
+                error:
+                    error instanceof Error
+                        ? error.message
+                        : "Please complete the required questions.",
+            };
+        }
+
+        const token = String(
+            formData.get("h-captcha-response") ?? "",
+        ).trim();
+
+        if (!token) {
+            return {
+                captchaError: true,
+                error: "Please complete the CAPTCHA challenge.",
+            };
+        }
+
+        if (!await verifyHCaptcha(token)) {
+            return {
+                captchaError: true,
+                error: "CAPTCHA verification failed. Please try again.",
+            };
+        }
     }
 
-    const year = Number(process.env.CENSUS_YEAR);
-    if (!Number.isInteger(year)) throw new Error("CENSUS_YEAR is not set or invalid");
-
-      const result = await pool.query(
+    const result = await pool.query(
         `INSERT INTO census_submissions
         (census_identity, census_year, answers, status, submitted_at)
         VALUES ($1, $2, $3::jsonb, $4,
-        CASE WHEN $4 = 'submitted' THEN now() ELSE NULL END)
+            CASE WHEN $4 = 'submitted' THEN now() ELSE NULL END)
         ON CONFLICT (census_identity, census_year) DO UPDATE
         SET answers = census_submissions.answers || EXCLUDED.answers,
             status = EXCLUDED.status,
@@ -159,13 +296,34 @@ export async function saveSection(sectionId: string, _previousState: SaveSection
             submitted_at = EXCLUDED.submitted_at
         WHERE census_submissions.status = 'draft'
         RETURNING status`,
-    [identity, year, JSON.stringify(answers), isFinalSubmit ? "submitted" : "draft"],);
+        [
+            identity,
+            year,
+            JSON.stringify(answers),
+            isFinalSubmit ? "submitted" : "draft",
+        ],
+    );
 
-    if (result.rowCount === 0) { redirect("/census/history?notice=already-submitted"); return {} };
-    if (isFinalSubmit) { redirect("/census/thank-you"); return {} };
+    if (result.rowCount === 0) {
+        redirect("/census/history?notice=already-submitted");
+        return {};
+    }
 
-    const index = sectionIds.indexOf(sectionId);
-    const targetIndex = direction === "next" ? index + 1 : index - 1;
+    if (isFinalSubmit) {
+        redirect("/census/thank-you");
+        return {};
+    }
+
+    if (isJump && jumpTarget) {
+        redirect(`/census/${jumpTarget}`);
+        return {};
+    }
+
+    const targetIndex =
+        direction === "next"
+            ? sectionIndex + 1
+            : sectionIndex - 1;
+
     redirect(`/census/${sectionIds[targetIndex] ?? sectionId}`);
     return {};
 }
@@ -202,7 +360,7 @@ export async function modifySubmission(year: number) {
     );
   }
 
-  redirect("/census/introduction");
+  redirect("/census/introduction?notice=modified");
 }
 
 export async function deleteSubmission(year: number) {

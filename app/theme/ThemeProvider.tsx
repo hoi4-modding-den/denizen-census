@@ -15,7 +15,7 @@ import {
   ThemeProvider as MuiThemeProvider,
 } from "@mui/material/styles";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
-import { CssBaseline } from "@mui/material";
+import { Box, CssBaseline } from "@mui/material";
 import "@fontsource/roboto/400.css";
 import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
@@ -33,6 +33,10 @@ interface ThemeContextType {
   toggleTheme: () => void;
   accessibility: AccessibilitySettings;
   setAccessibility: Dispatch<SetStateAction<AccessibilitySettings>>;
+  transitionTheme: (
+    nextMode: ThemeMode,
+    origin?: { x: number; y: number },
+  ) => void;
 }
 
 const defaultAccessibility: AccessibilitySettings = {
@@ -181,6 +185,35 @@ function createAppTheme(
   });
 }
 
+const ThemeTransitionOverlay = ({
+  nextMode,
+}: { nextMode: ThemeMode }) => (
+  <Box
+    aria-hidden
+    sx={{
+      position: "fixed",
+      inset: 0,
+      zIndex: 1300,
+      pointerEvents: "none",
+      background:
+        nextMode === "light"
+        ? "radial-gradient(circle at 50% 100%, #FFF5C7 0% #E7C8A7 24%, #EEF1EB 58%)"
+        : "radial-gradient(circle at 50% 100%, #D08067 0%, #4B5E50 28%, #17211B 62%)",
+        clipPath: "circle(0% at 50% 100%)",
+        animation: "themeSunrise 700ms ease-in-out forwards",
+
+        "@keyframes themeSunrise": {
+          "0%": {
+            clipPath: "circle(0% at 50% 100%)",
+          },
+          "100%": {
+            clipPath: "circle(150% at 50% 100%)",
+          }
+        },
+    }}
+  />
+);
+
 export default function ThemeProvider({
   children,
 }: {
@@ -189,6 +222,7 @@ export default function ThemeProvider({
   const [mode, setMode] = useState<ThemeMode>("dark");
   const [accessibility, setAccessibility] =
     useState<AccessibilitySettings>(defaultAccessibility);
+  const [transitionOverlay, setTransitionOverlay] = useState<ThemeMode | null>(null);
 
   useEffect(() => {
     const savedMode = window.localStorage.getItem("themeMode");
@@ -231,8 +265,7 @@ export default function ThemeProvider({
 
   const toggleTheme = () => {
     setMode((currentMode) => {
-      const nextMode =
-        currentMode === "dark" ? "light" : "dark";
+      const nextMode = currentMode === "dark" ? "light" : "dark";
 
       window.localStorage.setItem("themeMode", nextMode);
       document.documentElement.dataset.theme = nextMode;
@@ -261,6 +294,9 @@ export default function ThemeProvider({
       <AppRouterCacheProvider>
         <MuiThemeProvider theme={theme}>
           <CssBaseline />
+          {transitionOverlay && (
+            <ThemeTransitionOverlay nextMode={transitionOverlay} />
+          )}
           {children}
         </MuiThemeProvider>
       </AppRouterCacheProvider>
