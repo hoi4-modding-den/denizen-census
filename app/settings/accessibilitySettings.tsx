@@ -35,7 +35,7 @@ export default function AccessibilitySettings() {
           control={
             <Switch
               checked={accessibility.largeText}
-              onChange={() => toggle("largeText"), event.target.checked, "Large text")}
+              onChange={() => toggle("largeText"), event.target.checked, "Large text"}
             />
           }
           label="Large text"
@@ -45,7 +45,7 @@ export default function AccessibilitySettings() {
           control={
             <Switch
               checked={accessibility.highContrast}
-              onChange={() => toggle("highContrast", event.target.checked, "High contrast")}
+              onChange={() => toggle("highContrast", event.target.checked, "High contrast"}
             />
           }
           label="High contrast"
@@ -55,7 +55,7 @@ export default function AccessibilitySettings() {
           control={
             <Switch
               checked={accessibility.reduceMotion}
-              onChange={() => toggle("reduceMotion", event.target.checked, "Reduced motion")}
+              onChange={() => toggle("reduceMotion", event.target.checked, "Reduced motion"}
             />
           }
           label="Reduce motion"
