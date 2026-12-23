@@ -9,6 +9,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useThemeMode } from "@/app/theme/ThemeProvider";
+import { useState } from "react";
 
 export default function AccessibilitySettings() {
   const { accessibility, setAccessibility } = useThemeMode();
@@ -18,9 +19,9 @@ export default function AccessibilitySettings() {
   const toggle = (key: keyof typeof accessibility, enabled: boolean, label: string,) => {
     setAccessibility((current) => ({
       ...current,
-      [key]: !current[key],
+      [key]: enabled,
     }));
-    setSnackbarMessage(`${label} ${enabled ? "enabled" : "disabled"}`);
+    setSnackbarMessage(`${label} ${enabled ? "enabled" : "disabled"}`,);
     setSnackbarOpen(true);
   };
 
@@ -35,7 +36,7 @@ export default function AccessibilitySettings() {
           control={
             <Switch
               checked={accessibility.largeText}
-              onChange={() => toggle("largeText"), event.target.checked, "Large text"}
+              onChange={() => toggle("largeText", event.target.checked, "Large text")}
             />
           }
           label="Large text"
@@ -45,7 +46,7 @@ export default function AccessibilitySettings() {
           control={
             <Switch
               checked={accessibility.highContrast}
-              onChange={() => toggle("highContrast", event.target.checked, "High contrast"}
+              onChange={() => toggle("highContrast", event.target.checked, "High contrast")}
             />
           }
           label="High contrast"
@@ -55,7 +56,7 @@ export default function AccessibilitySettings() {
           control={
             <Switch
               checked={accessibility.reduceMotion}
-              onChange={() => toggle("reduceMotion", event.target.checked, "Reduced motion"}
+              onChange={() => toggle("reduceMotion", event.target.checked, "Reduced motion")}
             />
           }
           label="Reduce motion"
@@ -72,6 +73,7 @@ export default function AccessibilitySettings() {
         open={snackbarOpen}
         autoHideDuration={6000}
         onClose={() => setSnackbarOpen(false)}
+        message={snackbarMessage}
       />
     </>
   );
