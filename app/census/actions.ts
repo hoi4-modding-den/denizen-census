@@ -3,7 +3,7 @@
 import { auth, getCensusIdentity } from "@/auth";
 import { pool } from "@/app/db";
 import { redirect } from "next/navigation";
-import { CensusSection, isSectionId, loadSection, sectionIds } from "./sections";
+import { type SectionId, CensusSection, isSectionId, loadSection, sectionIds } from "./sections";
 
 type StoredAnswers = Record<string, string | string[]>;
 
@@ -110,6 +110,14 @@ export async function saveSection(
         ? rawDirection.slice("jump:".length)
         : undefined;
     const direction = isJump ? "jump" : rawDirection;
+    const jumpTargetId: SectionId | undefined =
+        isJump && jumpTarget && isSectionId(jumpTarget)
+            ? jumpTarget
+            : undefined;
+    
+    if (isJump && !jumpTargetId) {
+        return { error: "Invalid jump target" };
+    }
 
     if (
         (!isJump &&
@@ -158,8 +166,8 @@ export async function saveSection(
     const sectionIndex = sectionIds.indexOf(sectionId);
     let jumpTargetIndex = -1;
 
-    if (isJump && jumpTarget) {
-        jumpTargetIndex = sectionIds.indexOf(jumpTarget);
+    if (isJump && jumpTargetId) {
+        jumpTargetIndex = sectionIds.indexOf(jumpTargetId);
 
         if (jumpTargetIndex >= sectionIndex) {
             return { error: "You can only jump back to previous sections." };
@@ -205,9 +213,9 @@ export async function saveSection(
 
     const mergedAnswers = { ...existingAnswers, ...answers };
 
-    if (isJump && jumpTarget) {
+    if (isJump && jumpTargetId) {
         try {
-            const target = await loadSection(jumpTarget);
+            const target = await loadSection(jumpTargetId);
 
             for (const question of target.questions) {
                 if (!question.required) continue;

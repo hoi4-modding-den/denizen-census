@@ -9,7 +9,7 @@ import {
   Typography,
 } from "@mui/material";
 import { useThemeMode } from "@/app/theme/ThemeProvider";
-import { useState } from "react";
+import { useState, type ChangeEvent } from "react";
 
 export default function AccessibilitySettings() {
   const { accessibility, setAccessibility } = useThemeMode();
@@ -36,7 +36,7 @@ export default function AccessibilitySettings() {
           control={
             <Switch
               checked={accessibility.largeText}
-              onChange={() => toggle("largeText", event.target.checked, "Large text")}
+              onChange={(event: ChangeEvent<HTMLInputElement>) => toggle("largeText", event.target.checked, "Large text")}
             />
           }
           label="Large text"
@@ -46,7 +46,7 @@ export default function AccessibilitySettings() {
           control={
             <Switch
               checked={accessibility.highContrast}
-              onChange={() => toggle("highContrast", event.target.checked, "High contrast")}
+              onChange={(event: ChangeEvent<HTMLInputElement>) => toggle("highContrast", event.target.checked, "High contrast")}
             />
           }
           label="High contrast"
@@ -56,7 +56,7 @@ export default function AccessibilitySettings() {
           control={
             <Switch
               checked={accessibility.reduceMotion}
-              onChange={() => toggle("reduceMotion", event.target.checked, "Reduced motion")}
+              onChange={(event: ChangeEvent<HTMLInputElement>) => toggle("reduceMotion", event.target.checked, "Reduced motion")}
             />
           }
           label="Reduce motion"

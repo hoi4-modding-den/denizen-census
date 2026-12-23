@@ -27,7 +27,7 @@ function CensusStepIcon({
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
         path.style.strokeDasharray = "24";
-        path.style.strokeDashOffset = reducedMotion ? "0" : "24";
+        path.style.strokeDashoffset = reducedMotion ? "0" : "24";
 
         if (reducedMotion) return;
 
