@@ -43,3 +43,7 @@ next-env.d.ts
 
 # Code
 /.vscode/
+
+# Archives
+/archives
+*.csv

@@ -38,6 +38,9 @@ export async function beginProviderLink(value: Provider) {
     expiresAt: Date.now() + 10 * 60_000,
   };
 
+  const publicOrigin = process.env.AUTH_URL;
+  if (!publicOrigin) throw new Error("AUTH_URL is required");
+
   (await cookies()).set(LINK_COOKIE, signLinkIntent(intent), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
@@ -46,7 +49,7 @@ export async function beginProviderLink(value: Provider) {
     maxAge: 600,
   });
 
-  await signIn(value, { redirectTo: "/settings/finish" });
+  await signIn(value, { redirectTo: new URL("/settings/finish", publicOrigin).toString() });
 }
 
 export async function removeProviderLink(value: Provider) {
