@@ -8,7 +8,7 @@ type SignInPageProps = {
     searchParams: SignInSearchParams;
 };
 
-export default async function SignInPage({searchParams}: SignInPageProps) {
+export default function SignInPage({searchParams}: SignInPageProps) {
     return (
         <Suspense fallback={<SignInContent />}>
             <SignInErrorContent searchParams={searchParams} />
@@ -16,7 +16,7 @@ export default async function SignInPage({searchParams}: SignInPageProps) {
     );
 }
 
-async function SignInErrorContent({searchParams}: SignInSearchParams) {
+async function SignInErrorContent({ searchParams }: SignInPageProps) {
     const params = await searchParams;
     const error = Array.isArray(params.error) ? params.error[0] : params.error;
 
