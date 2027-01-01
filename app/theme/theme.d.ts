@@ -8,6 +8,10 @@ declare module '@mui/material/styles' {
     contrastText?: string;
   }
 
+  interface TypeBackground {
+    tableHeader: string;
+  }
+
   interface Palette {
     yellow: PaletteColor;
     orange: PaletteColor;

@@ -188,7 +188,7 @@ async function AdminSummaryContent({
                                                             ) : (
                                                                 <Stack spacing={1}>
                                                                     <ScrollableTable
-                                                                        maxHeight={`${TEXT_RESPONSE_HEADER_HEIGHT_PX + MAX_VISIBLE_TEXT_RESPONSES * TEXT_RESPONSE_ROW_HEIGHT_PX}px`}
+                                                                        maxHeight={TEXT_RESPONSE_HEADER_HEIGHT_PX + MAX_VISIBLE_TEXT_RESPONSES * TEXT_RESPONSE_ROW_HEIGHT_PX}
                                                                     >
                                                                         <Table size="small" stickyHeader>
                                                                             <TableHead>

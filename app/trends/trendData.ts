@@ -8,7 +8,7 @@ type Question = {
 };
 
 type Submission = {
-    answers: Record<string, string>;
+    answers: Record<string, unknown>;
     submitted_at: string | Date | null;
 }
 
@@ -20,7 +20,7 @@ export function buildCensusTrendData(
     minVisCount = MIN_VISIBLE_COUNT,
 ) {
     const trendQuestions = questions.flatMap((q) => {
-        if (q.type === "linearScale" && q.min !== null && q.max !== null) {
+        if (q.type === "linearScale" && typeof q.min === "number" && typeof q.max === "number") {
             return [{
                 id: q.id,
                 label: q.label,
