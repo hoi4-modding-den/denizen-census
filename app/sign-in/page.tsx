@@ -2,11 +2,13 @@ import ProviderSignInButtons from "../components/signInButtons";
 import { Alert, Box, Stack, Typography } from "@mui/material";
 import { Suspense } from "react";
 
-type SignInSearchParams = {
-    searchParams: Promise<{ error?: string | string[] }>;
+type SignInSearchParams = Promise<{ error?: string | string[] }>;
+
+type SignInPageProps = {
+    searchParams: SignInSearchParams;
 };
 
-export default async function SignInPage({searchParams}: {searchParams: SignInSearchParams;}) {
+export default async function SignInPage({searchParams}: SignInPageProps) {
     return (
         <Suspense fallback={<SignInContent />}>
             <SignInErrorContent searchParams={searchParams} />
@@ -21,7 +23,7 @@ async function SignInErrorContent({searchParams}: SignInSearchParams) {
     return <SignInContent error={error} />;
 }
 
-async function SignInContent({error}: {error?: string}) {
+function SignInContent({error}: {error?: string}) {
     return (
         <Box 
             component="main"
