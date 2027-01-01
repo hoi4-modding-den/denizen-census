@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, } from "react";
+import { useRef, useState } from "react";
 import {
     Autocomplete,
     Box,
@@ -9,17 +9,20 @@ import {
     FormControlLabel,
     FormHelperText,
     FormLabel,
-    MenuItem,
+    IconButton,
     Radio,
     RadioGroup,
-    Select,
+    Popover,
     Stack,
     TextField,
+    Tooltip,
 } from "@mui/material";
-
-import showdown from "showdown";
-import DOMPurify from "isomorphic-dompurify";
 import HCaptcha from "@hcaptcha/react-hcaptcha";
+import FormatBoldIcon from "@mui/icons-material/FormatBold";
+import FormatItalicIcon from "@mui/icons-material/FormatItalic";
+import FormatListBulletedIcon from "@mui/icons-material/FormatListBulleted";
+import StrikethroughSIcon from "@mui/icons-material/StrikethroughS";
+import MarkdownContent from "./MarkdownContent";
 
 import type { CaptchaQuestion } from "./formTypes/captcha";
 import type { DropdownQuestion } from "./formTypes/dropdown";
@@ -27,15 +30,6 @@ import type { InputFieldQuestion } from "./formTypes/inputField";
 import type { LinearScaleQuestion } from "./formTypes/linearScale";
 import type { MultipleChoiceQuestion } from "./formTypes/multipleChoice";
 import type { ChoiceOption } from "./formTypes/base";
-
-const converter = new showdown.Converter({
-    tables: true,
-    tasklists: true,
-    simpleLineBreaks: true,
-    strikethrough: true,
-    openLinksInNewWindow: true,
-    ghCodeBlocks: true,
-});
 
 export type FormQuestion =
   | InputFieldQuestion
@@ -46,13 +40,192 @@ export type FormQuestion =
 
 type SavedAnswers = Record<string, string | string[]>;
 
-function MarkdownContent({ id, text }: { id: string; text: string }) {
-    const html = DOMPurify.sanitize(converter.makeHtml(text), {
-        USE_PROFILES: { html: true },
-        ALLOW_DATA_ATTR: false,
-    });
+function MarkdownTextField({
+    question,
+    initialValue,
+    labelId,
+    helperId,
+    onValueChange,
+}: {
+    question: InputFieldQuestion;
+    initialValue: string;
+    labelId: string;
+    helperId?: string;
+    onValueChange?: (value: string) => void;
+}) {
+    const [value, setValue] = useState(initialValue);
+    const [toolbarOpen, setToolbarOpen] = useState(false);
+    const [anchorPosition, setAnchorPosition] = useState({ top: 0, left: 0 });
+    const inputRef = useRef<HTMLTextAreaElement>(null);
+    const selectionRef = useRef({ start: 0, end: 0 });
 
-    return <Box id={id} dangerouslySetInnerHTML={{ __html: html }} />;
+    function getSelectionRect(input: HTMLTextAreaElement, start: number, end: number) {
+        const computedStyle = window.getComputedStyle(input);
+        const inputRect = input.getBoundingClientRect();
+        const mirror = document.createElement("div");
+        const copiedStyles = [
+            "borderBottomWidth",
+            "borderLeftWidth",
+            "borderRightWidth",
+            "borderTopWidth",
+            "boxSizing",
+            "fontFamily",
+            "fontSize",
+            "fontStyle",
+            "fontWeight",
+            "letterSpacing",
+            "lineHeight",
+            "paddingBottom",
+            "paddingLeft",
+            "paddingRight",
+            "paddingTop",
+            "tabSize",
+            "textIndent",
+            "textTransform",
+            "wordSpacing",
+        ];
+
+        for (const styleName of copiedStyles) {
+            const cssName = styleName.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+            mirror.style.setProperty(cssName, computedStyle.getPropertyValue(cssName));
+        }
+
+        mirror.style.position = "fixed";
+        mirror.style.left = `${inputRect.left - input.scrollLeft}px`;
+        mirror.style.top = `${inputRect.top - input.scrollTop}px`;
+        mirror.style.width = `${inputRect.width}px`;
+        mirror.style.height = "auto";
+        mirror.style.minHeight = "0";
+        mirror.style.display = "block";
+        mirror.style.whiteSpace = "pre-wrap";
+        mirror.style.overflowWrap = "break-word";
+        mirror.style.visibility = "hidden";
+        mirror.style.pointerEvents = "none";
+
+        const textNode = document.createTextNode(input.value);
+        mirror.appendChild(textNode);
+        document.body.appendChild(mirror);
+
+        const range = document.createRange();
+        range.setStart(textNode, start);
+        range.setEnd(textNode, end);
+        const rect = range.getBoundingClientRect();
+        const selectionRect = {
+            top: rect.top,
+            left: rect.left,
+            width: rect.width,
+            height: rect.height,
+        };
+
+        mirror.remove();
+        return selectionRect;
+    }
+
+    function handleSelect(event: React.SyntheticEvent<HTMLDivElement>) {
+        const input = event.target as HTMLTextAreaElement;
+        if (input.tagName !== "TEXTAREA") return;
+        const { selectionStart, selectionEnd } = input;
+        selectionRef.current = { start: selectionStart, end: selectionEnd };
+        if (selectionStart !== selectionEnd) {
+            const rect = getSelectionRect(input, selectionStart, selectionEnd);
+            setAnchorPosition({ top: rect.top, left: rect.left + rect.width / 2 });
+        }
+        setToolbarOpen(selectionStart !== selectionEnd);
+    }
+
+    function applyFormat(format: "bold" | "italic" | "strikethrough" | "list") {
+        const input = inputRef.current;
+        if (!input) return;
+
+        const { start, end } = selectionRef.current;
+        const selectedText = value.slice(start, end);
+        let replacement: string;
+        let selectionStart: number;
+        let selectionEnd: number;
+
+        if (format === "list") {
+            replacement = selectedText
+                .split("\n")
+                .map((line) => `- ${line}`)
+                .join("\n");
+            selectionStart = start;
+            selectionEnd = start + replacement.length;
+        } else {
+            const marker = format === "bold" ? "**" : format === "italic" ? "*" : "~~";
+            replacement = `${marker}${selectedText}${marker}`;
+            selectionStart = start + marker.length;
+            selectionEnd = selectionStart + selectedText.length;
+        }
+
+        const updatedValue = `${value.slice(0, start)}${replacement}${value.slice(end)}`;
+        setValue(updatedValue);
+        onValueChange?.(updatedValue);
+        setToolbarOpen(false);
+
+        requestAnimationFrame(() => {
+            input.focus();
+            input.setSelectionRange(selectionStart, selectionEnd);
+        });
+    }
+
+    return (
+        <>
+            <TextField
+                id={question.id}
+                name={question.id}
+                type="text"
+                placeholder={question.placeholder}
+                required={question.required}
+                value={value}
+                onChange={(event) => setValue(event.target.value)}
+                onSelect={handleSelect}
+                inputRef={inputRef}
+                multiline
+                minRows={3}
+                aria-labelledby={labelId}
+                aria-describedby={helperId}
+                fullWidth
+            />
+            <Popover
+                open={toolbarOpen}
+                anchorReference="anchorPosition"
+                anchorPosition={anchorPosition}
+                onClose={() => setToolbarOpen(false)}
+                anchorOrigin={{ vertical: "top", horizontal: "center" }}
+                transformOrigin={{ vertical: "bottom", horizontal: "center" }}
+                disableAutoFocus
+                disableEnforceFocus
+                slotProps={{ paper: { role: "toolbar", "aria-label": "Markdown formatting" } }}
+            >
+                <Stack
+                    direction="row"
+                    sx={{ p: 0.5 }}
+                    onMouseDown={(event) => event.preventDefault()}
+                >
+                    <Tooltip title="Bold">
+                        <IconButton aria-label="Bold" size="small" onClick={() => applyFormat("bold")}>
+                            <FormatBoldIcon />
+                        </IconButton>
+                    </Tooltip>
+                    <Tooltip title="Italic">
+                        <IconButton aria-label="Italic" size="small" onClick={() => applyFormat("italic")}>
+                            <FormatItalicIcon />
+                        </IconButton>
+                    </Tooltip>
+                    <Tooltip title="Strikethrough">
+                        <IconButton aria-label="Strikethrough" size="small" onClick={() => applyFormat("strikethrough")}>
+                            <StrikethroughSIcon />
+                        </IconButton>
+                    </Tooltip>
+                    <Tooltip title="Bulleted list">
+                        <IconButton aria-label="Bulleted list" size="small" onClick={() => applyFormat("list")}>
+                            <FormatListBulletedIcon />
+                        </IconButton>
+                    </Tooltip>
+                </Stack>
+            </Popover>
+        </>
+    );
 }
 
 function SearchableDropdown({question, initialValue,}: {question: DropdownQuestion, initialValue?: string}) {
@@ -143,7 +316,13 @@ function CaptchaField({question, captchaError,}: {question: CaptchaQuestion, cap
     )
 }
 
-function renderQuestion(question: FormQuestion, initalAnswers: SavedAnswers = {}, captchaError = false, skipCaptcha = false) {
+function renderQuestion(
+    question: FormQuestion,
+    initalAnswers: SavedAnswers = {},
+    captchaError = false,
+    skipCaptcha = false,
+    onAnswerChange?: (questionId: string, value: string) => void,
+) {
     const indentLevel = 3
     
     switch (question.type) {
@@ -154,19 +333,27 @@ function renderQuestion(question: FormQuestion, initalAnswers: SavedAnswers = {}
       return (
         <Stack spacing={1}>
             <MarkdownContent id={labelId} text={question.label} />
-            <TextField
-                id={question.id}
-                name={question.id}
-                type={question.inputType ?? "text"}
-                placeholder={question.placeholder}
-                required={question.required}
-                defaultValue={initalAnswers[question.id] as string | undefined}
-                multiline={isText}
-                minRows={isText ? 3 : undefined}
-                aria-labelledby={labelId}
-                aria-describedby={question.helperText ? helperId : undefined}
-                fullWidth
-            />
+            {isText ? (
+                <MarkdownTextField
+                    question={question}
+                    initialValue={initalAnswers[question.id] as string | undefined ?? ""}
+                    labelId={labelId}
+                    helperId={question.helperText ? helperId : undefined}
+                    onValueChange={(value) => onAnswerChange?.(question.id, value)}
+                />
+            ) : (
+                <TextField
+                    id={question.id}
+                    name={question.id}
+                    type={question.inputType ?? "text"}
+                    placeholder={question.placeholder}
+                    required={question.required}
+                    defaultValue={initalAnswers[question.id] as string | undefined}
+                    aria-labelledby={labelId}
+                    aria-describedby={question.helperText ? helperId : undefined}
+                    fullWidth
+                />
+            )}
                 {question.helperText && (
                     <MarkdownContent id={helperId} text={question.helperText} />
                 )}
@@ -285,9 +472,10 @@ type FormSectionProps = {
     initialAnswers?: SavedAnswers;
     captchaError?: boolean;
     skipCaptcha?: boolean;
+    onAnswerChange?: (questionId: string, value: string) => void;
 };
 
-export default function FormSection({ questions, initialAnswers, captchaError = false, skipCaptcha = false }: FormSectionProps) {
+export default function FormSection({ questions, initialAnswers, captchaError = false, skipCaptcha = false, onAnswerChange }: FormSectionProps) {
     return (
         <Stack component="section" spacing={3} sx={{ width: "100%" }}>
             {questions.map((question, index) => {
@@ -301,7 +489,7 @@ export default function FormSection({ questions, initialAnswers, captchaError = 
                         key={question.id}
                     >
                         {
-                            renderQuestion(numberedQuestion, initialAnswers, captchaError, skipCaptcha)
+                            renderQuestion(numberedQuestion, initialAnswers, captchaError, skipCaptcha, onAnswerChange)
                         }
                     </Box>
                 );

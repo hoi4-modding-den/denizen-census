@@ -18,6 +18,9 @@ export default function ThemeDistributionBar({
   const theme = useTheme();
   const colors = theme.palette.categoricalColors.all;
   const colorIndex = categoryColorIndices(categoryLabels, colors.length)[index] ?? 0;
+  const color = categoryLabels[index] === "No response"
+    ? theme.palette.categoricalColors.grays[0]
+    : colors[colorIndex % colors.length];
 
   return (
     <Box
@@ -25,7 +28,7 @@ export default function ThemeDistributionBar({
         width: `${(count / maxCount) * 100}%`,
         minWidth: 4,
         height: 12,
-        bgcolor: colors[colorIndex % colors.length],
+        bgcolor: color,
         borderRadius: 1,
       }}
     />

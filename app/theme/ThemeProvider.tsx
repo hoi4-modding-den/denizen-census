@@ -118,6 +118,9 @@ function createAppTheme(
         paper: accessibility.highContrast
           ? dark ? "#0A0A0A" : "#FFFFFF"
           : dark ? "#222E26" : "#FFFFFF",
+        tableHeader: accessibility.highContrast
+          ? dark ? "#000000" : "#FFFFFF"
+          : dark ? "#1C2A21" : "#F5F5F5",
       },
       text: {
         primary: accessibility.highContrast
@@ -138,7 +141,7 @@ function createAppTheme(
       greens: categoricalSubset(0, 4, 8),
       blues: categoricalSubset(2, 7, 9),
       purples: categoricalSubset(5, 6),
-      grays: categoricalSubset(9, 11),
+      grays: [dark ? "#D0D0D0" : "#4A4A4A"],
         all: categoricalColors,
       },
     },

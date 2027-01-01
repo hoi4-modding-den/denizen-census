@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useEffect, useState, type FormEvent } from "react";
+import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import { useFormStatus } from "react-dom";
 import { useRouter } from "next/navigation";
 import {
@@ -76,6 +76,7 @@ export default function CensusSectionForm(props: Props) {
 	>(saveSection.bind(null, sectionId), {});
 	const [localAnswers, setLocalAnswers] = useState<StoredAnswers>(initialAnswers);
 	const [localStorageLoaded, setLocalStorageLoaded] = useState(!localMode);
+	const formRef = useRef<HTMLFormElement>(null);
 
 	useEffect(() => {
 		if (!localMode) return;
@@ -108,6 +109,18 @@ export default function CensusSectionForm(props: Props) {
 
 	function handleLocalChange(event: FormEvent<HTMLFormElement>) {
 		persistLocalAnswers(event.currentTarget);
+	}
+
+	function handleFormattedAnswerChange(questionId: string, value: string) {
+		if (!localMode || !formRef.current) return;
+
+		const updated = {
+			...localAnswers,
+			...readFormAnswers(formRef.current, questions),
+			[questionId]: value,
+		};
+		setLocalAnswers(updated);
+		window.localStorage.setItem(localDraftKey, JSON.stringify(updated));
 	}
 
 	function handleLocalSubmit(event: FormEvent<HTMLFormElement>) {
@@ -160,6 +173,7 @@ export default function CensusSectionForm(props: Props) {
 
 	return (
 		<form
+			ref={formRef}
 			noValidate
 			action={localMode ? undefined : formAction}
 			onChange={localMode ? handleLocalChange : undefined}
@@ -195,6 +209,7 @@ export default function CensusSectionForm(props: Props) {
 					questions={questions}
 					initialAnswers={localMode ? localAnswers : initialAnswers}
 					skipCaptcha={localMode}
+					onAnswerChange={handleFormattedAnswerChange}
 				/>
 
 				{state.error && (

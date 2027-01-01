@@ -1,3 +1,5 @@
+import { countNoResponses } from "@/app/census/answerCounts";
+
 export type QuestionSummary = {
   id: string;
   sectionId: string;
@@ -91,6 +93,11 @@ export function summarise(
       label: optionLabel(value),
       value: count,
     }));
+
+  const noResponseCount = countNoResponses(rows, question.id);
+  if (noResponseCount >= MIN_CATEGORY_COUNT) {
+    points.push({ label: "No response", value: noResponseCount });
+  }
 
   if (points.length === 0) {
     return null;

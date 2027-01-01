@@ -81,6 +81,10 @@ export default function ResultsExperience({
       ),
     ]),
   );
+  const pointColor = (summary: QuestionSummary, index: number) =>
+    summary.points[index]?.label === "No response"
+      ? theme.palette.categoricalColors.grays[0]
+      : colors[colorIndicesBySummary.get(summary)?.[index] ?? 0];
 
   return (
     <Container maxWidth="lg" sx={{ py: 5 }}>
@@ -151,7 +155,7 @@ export default function ResultsExperience({
                             {summary.points.map((_, index) => (
                               <Cell
                                 key={index}
-                                fill={colors[colorIndicesBySummary.get(summary)?.[index] ?? 0]}
+                                fill={pointColor(summary, index)}
                               />
                             ))}
                           </Pie>
@@ -189,7 +193,7 @@ export default function ResultsExperience({
                             {summary.points.map((_, index) => (
                               <Cell
                                 key={index}
-                                fill={colors[colorIndicesBySummary.get(summary)?.[index] ?? 0]}
+                                fill={pointColor(summary, index)}
                               />
                             ))}
                           </Bar>
