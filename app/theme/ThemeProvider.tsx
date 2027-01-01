@@ -26,6 +26,7 @@ export type AccessibilitySettings = {
   largeText: boolean;
   highContrast: boolean;
   reduceMotion: boolean;
+  paletteRange: "simplified" | "full";
 };
 
 interface ThemeContextType {
@@ -39,6 +40,7 @@ const defaultAccessibility: AccessibilitySettings = {
   largeText: false,
   highContrast: false,
   reduceMotion: false,
+  paletteRange: "full",
 };
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
@@ -66,6 +68,28 @@ function createAppTheme(
   const primaryMain = accessibility.highContrast
     ? dark ? "#FFFFFF" : "#000000"
     : dark ? "#A7B49B" : "#385747";
+  const fullCategoricalColors = accessibility.highContrast
+    ? dark
+      ? ["#FFFFFF", "#FFFF00", "#00FFFF", "#00FF00", "#FF80FF", "#FFA500", "#80BFFF", "#FF8080", "#B6FF00", "#FFC0CB", "#D0D0D0", "#FF5E00"]
+      : ["#000000", "#9C0000", "#004C99", "#5C3D00", "#006633", "#660066", "#005B5B", "#8A2E6B", "#1F5D1F", "#8C3B00", "#333333", "#6B4E00"]
+    : dark
+      ? ["#A7B49B", "#D08067", "#8FA8C7", "#D0AE68", "#78A88A", "#B79BCB", "#D990AE", "#72C2C2", "#C5CE70", "#B2C5D8", "#E39B73", "#B7BAC4"]
+      : ["#385747", "#A44D3C", "#456A91", "#9B793A", "#39785A", "#6E4B8B", "#AD5F7D", "#287D80", "#707C35", "#596B7C", "#BD6541", "#53565F"];
+  const categoricalColors = fullCategoricalColors.slice(
+    0,
+    accessibility.paletteRange === "simplified" ? 6 : fullCategoricalColors.length,
+  );
+  const categoricalSubset = (...indices: number[]) =>
+    indices
+      .map((index) => categoricalColors[index])
+      .filter((color): color is string => color !== undefined);
+  const dataColors = accessibility.highContrast
+    ? dark
+      ? ["#000000", "#FFFFFF", "#FFFF00", "#00FFFF"]
+      : ["#FFFFFF", "#000000", "#9C0000", "#004C99"]
+    : dark
+      ? ["#263E32", "#385747", "#788A70", "#D08067"]
+      : ["#EEF1EB", "#A7B49B", "#587563", "#A44D3C"];
 
   return createTheme({
     palette: {
@@ -106,6 +130,17 @@ function createAppTheme(
       divider: dark
         ? "rgba(232, 237, 229, 0.14)"
         : "rgba(32, 42, 35, 0.14)",
+      dataColors: { palette: dataColors },
+      categoricalColors: {
+      reds: categoricalSubset(1, 6, 10),
+      oranges: categoricalSubset(3, 10, 11),
+      yellows: categoricalSubset(3, 8),
+      greens: categoricalSubset(0, 4, 8),
+      blues: categoricalSubset(2, 7, 9),
+      purples: categoricalSubset(5, 6),
+      grays: categoricalSubset(9, 11),
+        all: categoricalColors,
+      },
     },
     typography: {
       fontFamily: '"Roboto", sans-serif',

@@ -1,9 +1,27 @@
-"use client";
-
 import ProviderSignInButtons from "../components/signInButtons";
-import { Box, Stack, Typography } from "@mui/material";
+import { Alert, Box, Stack, Typography } from "@mui/material";
+import { Suspense } from "react";
 
-export default function SignInPage() {
+type SignInSearchParams = {
+    searchParams: Promise<{ error?: string | string[] }>;
+};
+
+export default async function SignInPage({searchParams}: {searchParams: SignInSearchParams;}) {
+    return (
+        <Suspense fallback={<SignInContent />}>
+            <SignInErrorContent searchParams={searchParams} />
+        </Suspense>
+    );
+}
+
+async function SignInErrorContent({searchParams}: SignInSearchParams) {
+    const params = await searchParams;
+    const error = Array.isArray(params.error) ? params.error[0] : params.error;
+
+    return <SignInContent error={error} />;
+}
+
+async function SignInContent({error}: {error?: string}) {
     return (
         <Box 
             component="main"
@@ -22,6 +40,45 @@ export default function SignInPage() {
                 }}
                 spacing={4}
             >
+                {error && (
+                    <Alert severity="error" sx={{ width: "100%" }}>
+                        {error === "OAuthAccountNotLinked" && (
+                            <>
+                                This account is already linked to another provider. Please sign in with the original provider to continue.
+                            </>
+                        )}
+                        {error === "AccessDenied" && (
+                            <>
+                                Access denied. Please check your credentials and try again.
+                            </>
+                        )}
+                        {error === "Configuration" && (
+                            <>
+                                There is a configuration issue with the authentication provider. Please contact the site administrator.
+                            </>
+                        )}
+                        {error === "Verification" && (
+                            <>
+                                There was an issue verifying your account. Please try again or contact the site administrator.
+                            </>
+                        )}
+                        {error === "SessionRequired" && (
+                            <>
+                                You must be signed in to access this page. Please sign in and try again.
+                            </>
+                        )}
+                        {error === "Default" && (
+                            <>
+                                An unknown error occurred during sign-in. Please try again or contact the site administrator.
+                            </>
+                        )}
+                        {!["OAuthAccountNotLinked", "AccessDenied", "Configuration", "Verification", "SessionRequired", "Default"].includes(error) && (
+                            <>
+                            An error occurred during sign-in. Please try again or contact the site administrator.
+                            </>
+                        )}
+                    </Alert>
+                )}
                 <Typography variant="h3" component="h1" gutterBottom>
                     Sign in to submit your responses and view your submission history.
                 </Typography>

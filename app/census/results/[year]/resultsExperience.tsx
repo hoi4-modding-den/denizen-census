@@ -20,32 +20,10 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { alpha, useTheme } from "@mui/material/styles";
 import CountryMap from "./CountryMap";
 import type { QuestionSummary } from "./summarise";
-
-const COLORS = [
-  "#78836a",
-  "#b36a43",
-  "#6f7d91",
-  "#b29a68",
-  "#718b7a",
-  "#9c6b67",
-];
-
-const tooltipProps = {
-  cursor: { fill: "rgba(120, 131, 106, 0.12)" },
-  contentStyle: {
-    backgroundColor: "#fffaf0",
-    border: "1px solid #4b4d43",
-  },
-  labelStyle: {
-    color: "#24251f",
-    fontWeight: 700,
-  },
-  itemStyle: {
-    color: "#24251f",
-  },
-};
+import { categoryColorIndices } from "@/app/theme/categoryColors";
 
 export default function ResultsExperience({
   censusYear,
@@ -58,6 +36,22 @@ export default function ResultsExperience({
   summaries: QuestionSummary[];
   countryCounts: Array<{ code: string; count: number }>;
 }) {
+  const theme = useTheme();
+  const colors = theme.palette.categoricalColors.all;
+  const tooltipProps = {
+    cursor: { fill: alpha(theme.palette.primary.main, 0.12) },
+    contentStyle: {
+      backgroundColor: theme.palette.background.paper,
+      border: `1px solid ${theme.palette.divider}`,
+    },
+    labelStyle: {
+      color: theme.palette.text.primary,
+      fontWeight: 700,
+    },
+    itemStyle: {
+      color: theme.palette.text.primary,
+    },
+  };
   const countrySectionId =
     censusYear >= 2024
       ? `archive-${censusYear}`
@@ -78,6 +72,15 @@ export default function ResultsExperience({
       ]),
     ).values(),
   ];
+  const colorIndicesBySummary = new Map(
+    summaries.map((summary) => [
+      summary,
+      categoryColorIndices(
+        summary.points.map((point) => point.label),
+        colors.length,
+      ),
+    ]),
+  );
 
   return (
     <Container maxWidth="lg" sx={{ py: 5 }}>
@@ -148,7 +151,7 @@ export default function ResultsExperience({
                             {summary.points.map((_, index) => (
                               <Cell
                                 key={index}
-                                fill={COLORS[index % COLORS.length]}
+                                fill={colors[colorIndicesBySummary.get(summary)?.[index] ?? 0]}
                               />
                             ))}
                           </Pie>
@@ -162,7 +165,10 @@ export default function ResultsExperience({
                           layout="vertical"
                           margin={{ left: 32, right: 24 }}
                         >
-                          <CartesianGrid strokeDasharray="3 3" />
+                          <CartesianGrid
+                            strokeDasharray="3 3"
+                            stroke={theme.palette.divider}
+                          />
                           <XAxis
                             type="number"
                             allowDecimals={false}
@@ -171,13 +177,22 @@ export default function ResultsExperience({
                             type="category"
                             dataKey="label"
                             width={150}
-                            tick={{ fontSize: 12 }}
+                            tick={{
+                              fontSize: 12,
+                              fill: theme.palette.text.secondary,
+                            }}
                           />
                           <Tooltip {...tooltipProps} />
                           <Bar
                             dataKey="value"
-                            fill="#78836a"
-                          />
+                          >
+                            {summary.points.map((_, index) => (
+                              <Cell
+                                key={index}
+                                fill={colors[colorIndicesBySummary.get(summary)?.[index] ?? 0]}
+                              />
+                            ))}
+                          </Bar>
                         </BarChart>
                       </ResponsiveContainer>
                     )}

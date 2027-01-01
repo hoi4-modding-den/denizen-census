@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { pool } from "../../../db";
 import { summarise, type QuestionSummary } from "./summarise";
 import ResultsExperience from "./resultsExperience";
+import NoDataPage from "@/app/NoData";
 
 type ArchivedQuestion = {
   id: string;
@@ -58,7 +59,7 @@ async function ResultsData({
   const form = forms[0];
 
   if (!form?.closed) {
-    notFound();
+    return <NoDataPage year={censusYear} backHref="/census/results" backLabel="Go Back" />;
   }
 
   const { rows } = await pool.query(
@@ -68,6 +69,10 @@ async function ResultsData({
        AND status = 'submitted'`,
     [censusYear],
   );
+
+  if (rows.length === 0) {
+    return <NoDataPage year={censusYear} backHref="/census/results" backLabel="Go Back" />;
+  }
 
   const snapshot = form.questions as
     | ArchivedSection[]
@@ -117,6 +122,10 @@ async function ResultsData({
             summary !== null,
         ),
   );
+
+  if (summaries.length === 0) {
+    return <NoDataPage year={censusYear} backHref="/census/results" backLabel="Go Back"  description="No summary charts are available. There may not have been enough responses, or the dataset may only have data too small to publish."/>;
+  }
 
   return (
     <ResultsExperience

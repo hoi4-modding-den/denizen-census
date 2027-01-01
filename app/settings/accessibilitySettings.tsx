@@ -7,6 +7,8 @@ import {
   Switch,
   Snackbar,
   Typography,
+  ToggleButton,
+  ToggleButtonGroup,
 } from "@mui/material";
 import { useThemeMode } from "@/app/theme/ThemeProvider";
 import { useState, type ChangeEvent } from "react";
@@ -61,6 +63,28 @@ export default function AccessibilitySettings() {
           }
           label="Reduce motion"
         />
+
+        <Stack spacing={1}>
+          <Typography component="h3" variant="h6">
+            Chart color palette
+          </Typography>
+          <ToggleButtonGroup
+            exclusive
+            value={accessibility.paletteRange}
+            aria-label="Chart color palette"
+            onChange={(_, paletteRange: "simplified" | "full" | null) => {
+              if (!paletteRange) return;
+              setAccessibility((current) => ({ ...current, paletteRange }));
+              setSnackbarMessage(
+                `${paletteRange === "simplified" ? "Simplified" : "Full range"} palette selected`,
+              );
+              setSnackbarOpen(true);
+            }}
+          >
+            <ToggleButton value="simplified">Simplified (6)</ToggleButton>
+            <ToggleButton value="full">Full range (12)</ToggleButton>
+          </ToggleButtonGroup>
+        </Stack>
 
         <Typography variant="body2" color="text.secondary">
           Preferences are stored on this device.

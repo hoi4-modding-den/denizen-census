@@ -100,6 +100,10 @@ function verifyLinkIntent(value?: string): LinkIntent | null {
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
     trustHost: true,
+    pages: {
+      error: "/sign-in",
+      signIn: "/sign-in",
+    },
     providers: [
       Discord({ issuer: "https://discord.com" }),
       Google,

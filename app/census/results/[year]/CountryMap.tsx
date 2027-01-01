@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import * as maplibregl from "maplibre-gl";
 import nameMap from "@/app/census/results/nameMap.json";
 import { Paper, Typography } from "@mui/material";
+import { useTheme } from "@mui/material/styles";
 
 const MIN_COUNTRY_COUNT = 3;
 const MIN_COUNTRY_SHARE = 0.01;
@@ -19,6 +20,8 @@ export default function CountryMap({
   countryCounts: CountryCount[];
 }) {
     const containerRef = useRef<HTMLDivElement>(null);
+    const theme = useTheme();
+    const dataColors = theme.palette.dataColors.palette;
 
     useEffect(() => {
         if (!containerRef.current) return;
@@ -33,7 +36,7 @@ export default function CountryMap({
                     {
                         id: "background",
                         type: "background",
-                        paint: { "background-color": "#aebdc2" },
+                        paint: { "background-color": theme.palette.background.default },
                     },
                 ],
             },
@@ -143,13 +146,13 @@ export default function CountryMap({
                         ["linear"],
                         ["get", "heatCount"],
                         0,
-                        "#d6d0bd",
+                        dataColors[0],
                         threshold,
-                        "#aeb6a1",
+                        dataColors[1],
                         threshold * 2,
-                        "#78836a",
+                        dataColors[2],
                         threshold * 4,
-                        "#9d4f32",
+                        dataColors[3],
                     ],
                     "fill-opacity": 0.88,
                 },
@@ -160,7 +163,7 @@ export default function CountryMap({
                 type: "line",
                 source: "countries",
                 paint: {
-                "line-color": "#66685f",
+                "line-color": theme.palette.divider,
                 "line-width": [
                     "case",
                     ["==", ["get", "heatEligible"], 1],
@@ -200,7 +203,7 @@ export default function CountryMap({
                 const name = String(feature.properties?.countryName ?? "Country");
 
                 const content = document.createElement("div");
-                content.style.color = "#24251f";
+                content.style.color = theme.palette.text.primary;
                 content.style.lineHeight = "1.5";
 
                 const heading = document.createElement("strong");
@@ -215,6 +218,28 @@ export default function CountryMap({
                     .setLngLat(event.lngLat)
                     .setDOMContent(content)
                     .addTo(map);
+                const popupContent = popup.getElement().querySelector<HTMLElement>(".maplibregl-popup-content");
+                if (popupContent) {
+                    popupContent.style.backgroundColor = theme.palette.background.paper;
+                    popupContent.style.border = `1px solid ${theme.palette.divider}`;
+                    popupContent.style.borderRadius = `${theme.shape.borderRadius}px`;
+                    popupContent.style.boxShadow = theme.shadows[4];
+                    popupContent.style.padding = "8px 10px";
+                }
+                const popupElement = popup.getElement();
+                const popupTip = popupElement.querySelector<HTMLElement>(".maplibregl-popup-tip");
+                if (popupTip) {
+                    const anchorColor = theme.palette.background.paper;
+                    if (popupElement.classList.contains("maplibregl-popup-anchor-bottom")) {
+                        popupTip.style.borderTopColor = anchorColor;
+                    } else if (popupElement.classList.contains("maplibregl-popup-anchor-top")) {
+                        popupTip.style.borderBottomColor = anchorColor;
+                    } else if (popupElement.classList.contains("maplibregl-popup-anchor-left")) {
+                        popupTip.style.borderRightColor = anchorColor;
+                    } else if (popupElement.classList.contains("maplibregl-popup-anchor-right")) {
+                        popupTip.style.borderLeftColor = anchorColor;
+                    }
+                }
                 },
             );
 
@@ -264,7 +289,7 @@ export default function CountryMap({
 
         map.on("load", loadMap);
         return () => map.remove();
-    }, [countryCounts]);
+    }, [countryCounts, dataColors, theme]);
 
     return (
         <Paper variant="outlined" sx={{ p: 3 }}>
