@@ -44,11 +44,9 @@ const MAX_ENABLED_CAT = 4;
 const seriesId = (questionId: string, categoryId: string) => `${questionId}::${categoryId}`;
 
 export default function CensusTrends({
-    censusYear,
     questions,
     trends,
 }: {
-    censusYear: string;
     questions: TrendQuestion[];
     trends: TrendPoint[];
 }) {

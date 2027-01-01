@@ -115,7 +115,6 @@ async function AdminSummaryContent({
         <>
             {responses.length > 0 && sections.length > 0 && (
                 <CensusTrends
-                    censusYear={year}
                     questions={trendData.questions}
                     trends={trendData.trends}
                 />
